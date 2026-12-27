@@ -18,10 +18,10 @@ export const SITE_CONFIG = {
   },
   contact: {
     email: 'wilber@wsaico.com',
-    phone: '+5190289521',
-    phoneDisplay: '+51 902 895 21',
+    phone: '+51930289521',
+    phoneDisplay: '+51 930 289 521',
     whatsappUrl:
-      'https://wa.me/5190289521?text=Hola%20Wilber%2C%20vengo%20de%20wsaico.com%20y%20quiero%20conversar%20sobre%20un%20proyecto.',
+      'https://wa.me/51930289521?text=Hola%20Wilber%2C%20vengo%20de%20wsaico.com%20y%20quiero%20conversar%20sobre%20un%20proyecto.',
     location: {
       city: 'Lima',
       region: 'Perú',
