@@ -22,7 +22,7 @@ const year = new Date().getFullYear();
   <div class="alt">
     <a class="lnk" href={`tel:${SITE_CONFIG.contact.phone}`}>{SITE_CONFIG.contact.phoneDisplay}</a>
     <a class="lnk" href={`mailto:${SITE_CONFIG.contact.email}`}>{SITE_CONFIG.contact.email}</a>
-    <a class="lnk" href="/cotizar">Prefiero un formulario</a>
+    {!Astro.url.pathname.startsWith('/cotizar') && <a class="lnk" href="/cotizar">Prefiero un formulario</a>}
   </div>
 
   <footer class="pf">
