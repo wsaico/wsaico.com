@@ -1,6 +1,7 @@
 ---
 import '@/styles/global.css';
 import Header from '@/components/Header.astro';
+import Ajuste from '@/components/Ajuste.astro';
 import Footer from '@/components/Footer.astro';
 import Wa from '@/components/Wa.astro';
 import { SITE_CONFIG } from '@/config/site';
@@ -75,5 +76,6 @@ const alt = ogAlt ?? `${title}. Imagen de wsaico`;
     <main id="contenido"><slot /></main>
     <Footer {...cierre} />
     <a class="fab" href={SITE_CONFIG.contact.whatsappUrl} aria-label="Escríbeme por WhatsApp"><Wa /></a>
+    <Ajuste />
   </body>
 </html>

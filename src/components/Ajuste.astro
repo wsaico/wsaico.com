@@ -1,0 +1,45 @@
+---
+/**
+ * Mucha gente usa el celular con la letra agrandada. Eso puede sacar una palabra
+ * grande de la pantalla, así que aquí se mide cada título y se achica solo si no entra.
+ */
+---
+
+<script is:inline>
+  (() => {
+    const titulos = [...document.querySelectorAll('main h1, main h2, main h3, .go h2, .sig-p b, .vias b')];
+    const top = document.querySelector('.top');
+    // cuánto sobra (menos de 1) o falta para que el texto entre en su caja
+    const cabe = (el) => {
+      if (!el.classList.contains('name')) return el.clientWidth / el.scrollWidth;
+      const partes = [...el.querySelectorAll('.ln > span')].map((s) => s.offsetWidth);
+      const enFila = getComputedStyle(el).whiteSpace.includes('nowrap');
+      return el.clientWidth / (enFila ? partes[0] + partes[1] + partes[0] * 0.12 : Math.max(...partes));
+    };
+    const ajustar = () => {
+      for (const el of titulos) {
+        el.style.fontSize = '';
+        if (!el.clientWidth || cabe(el) >= 1) continue;
+        let n = parseFloat(getComputedStyle(el).fontSize);
+        for (let i = 0; i < 6; i++) {
+          el.style.fontSize = `${n}px`;
+          const c = cabe(el);
+          if (c >= 1) break;
+          n *= c * 0.985;
+        }
+      }
+      top.classList.remove('justo', 'minimo');
+      const seSale = () => top.lastElementChild.getBoundingClientRect().right > document.documentElement.clientWidth - 8;
+      if (seSale()) top.classList.add('justo');
+      if (seSale()) top.classList.add('minimo');
+    };
+    ajustar();
+    document.fonts?.ready.then(ajustar);
+    let ancho = window.innerWidth;
+    window.addEventListener('resize', () => {
+      if (window.innerWidth === ancho) return;
+      ancho = window.innerWidth;
+      ajustar();
+    });
+  })();
+</script>
