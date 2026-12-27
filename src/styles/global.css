@@ -189,7 +189,7 @@ button { background: none; border: 0; cursor: pointer; }
 .t .shot { margin-top: auto; border-radius: 14px 14px 0 0; position: relative; top: 24px; width: 100%; transition: transform 0.6s var(--e); }
 .t:hover .shot { transform: translateY(-10px); }
 .t .pic { margin: 18px -24px 0; min-height: 290px; }
-.t .pic:has(.sig) { min-height: 372px; }
+.t .pic:has(.sig) { min-height: 430px; }
 .t .gx2 { height: 148%; object-position: 50% 0; }
 @keyframes rise { from { transform: translateY(60px) scale(0.94); } }
 .chk { margin-top: auto; padding-top: 22px; display: grid; gap: 8px; }
@@ -385,6 +385,7 @@ button { background: none; border: 0; cursor: pointer; }
   .t { min-height: 520px; padding: 34px; border-radius: 44px; }
   .t .shot { top: 34px; }
   .t .pic { margin: 18px -34px 0; height: auto; min-height: 380px; }
+  .t .pic:has(.sig) { min-height: 450px; }
   .t .web { left: 34px; top: 4%; width: 110%; }
   .t .tab { inset: 2% 34px auto; }
   .t .tel { top: 3%; }
@@ -418,7 +419,12 @@ button { background: none; border: 0; cursor: pointer; }
   .form { padding-block: 100px 150px; gap: 56px; margin-left: calc(var(--g) * 0); }
   .dos { grid-template-columns: 1fr 1fr; }
 }
-@media (min-width: 760px) and (max-width: 960px) { .top nav { gap: 18px; font-size: 15px; } }
+@media (min-width: 760px) and (max-width: 960px) {
+  .top nav { display: none; }
+  .top .m { display: grid; }
+}
+@media (min-width: 760px) and (max-aspect-ratio: 1/1) { .scene { --w: min(21vw, 19svh); --r: calc(var(--w) * 1.65); } }
+@media (max-width: 379px) { .top .btn svg { display: none; } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
