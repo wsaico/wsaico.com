@@ -1,0 +1,17 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Art from './Art.astro';
+interface Props {
+  project: CollectionEntry<'projects'>;
+  nivel?: 'h2' | 'h3';
+}
+const { project, nivel: H = 'h3' } = Astro.props;
+const d = project.data;
+---
+
+<li class="t" style={`view-transition-name:p-${project.id};--bg:${d.bg};--fg:${d.fg};--dot:${d.dot}`}>
+  <span class="st"><i></i>{d.status}</span>
+  <H><a href={`/proyectos/${project.id}`}>{d.title}</a></H>
+  <p>{d.line}</p>
+  <Art project={project} />
+</li>

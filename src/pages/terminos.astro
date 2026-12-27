@@ -1,66 +1,19 @@
 ---
-import BaseLayout from '@/layouts/BaseLayout.astro';
+import LegalLayout from '@/layouts/LegalLayout.astro';
 import { SITE_CONFIG } from '@/config/site';
-
-const lastUpdated = '25 de noviembre de 2026';
+const mail = SITE_CONFIG.contact.email;
 ---
 
-<BaseLayout
-  title="Términos y Condiciones de Servicio | WSAICO"
-  description="Términos y condiciones de uso del sitio web wsaico.com, demostraciones en línea y contratación de servicios de desarrollo."
->
-  <section class="py-16 sm:py-24">
-    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-      <p class="font-mono text-xs font-bold tracking-wider text-[var(--accent-primary)] uppercase">
-        Documento Legal · Última actualización: {lastUpdated}
-      </p>
-      <h1 class="mt-3 text-3xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-4xl">
-        Términos y Condiciones de Uso
-      </h1>
-
-      <div class="mt-10 space-y-8 text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
-        <section class="space-y-2.5">
-          <h2 class="text-lg font-extrabold text-[var(--text-primary)]">1. Aceptación de los Términos</h2>
-          <p>
-            Al acceder, navegar o utilizar los formularios y enlaces de <strong>wsaico.com</strong>, aceptas quedar sujeto a los presentes Términos y Condiciones, así como a nuestra <a href="/politica-privacidad" class="text-[var(--accent-primary)] underline">Política de Privacidad</a> y <a href="/politica-cookies" class="text-[var(--accent-primary)] underline">Política de Cookies</a>.
-          </p>
-        </section>
-
-        <section class="space-y-2.5">
-          <h2 class="text-lg font-extrabold text-[var(--text-primary)]">2. Naturaleza Informativa y Cotizaciones</h2>
-          <p>
-            La información publicada sobre servicios, arquitectura tecnológica y plazos referenciales tiene carácter informativo. El envío de una solicitud mediante el formulario de cotización no constituye un contrato vinculante ni genera obligación de prestación de servicios hasta que ambas partes aprueben por escrito la propuesta formal de alcance, cronograma, hitos de pago y entregables.
-          </p>
-        </section>
-
-        <section class="space-y-2.5">
-          <h2 class="text-lg font-extrabold text-[var(--text-primary)]">3. Propiedad Intelectual</h2>
-          <p>
-            El nombre comercial <strong>WSAICO</strong>, su isotipo, diseños gráficos, textos, código fuente de este sitio web y materiales técnicos publicados son propiedad exclusiva de <strong>{SITE_CONFIG.author.name}</strong>. Queda prohibida su reproducción, distribución o uso comercial no autorizado.
-          </p>
-        </section>
-
-        <section class="space-y-2.5">
-          <h2 class="text-lg font-extrabold text-[var(--text-primary)]">4. Uso de Plataformas de Demostración en Vivo</h2>
-          <p>
-            Los enlaces hacia plataformas externas de demostración (tales como <strong>Gestor 360°</strong> o <strong>Inspector 360°</strong>) se ofrecen exclusivamente con fines de evaluación funcional. El usuario se compromete a no ingresar datos personales confidenciales reales de terceros en entornos de prueba públicos, ni realizar pruebas de carga, intrusión o ingeniería inversa sin autorización previa por escrito.
-          </p>
-        </section>
-
-        <section class="space-y-2.5">
-          <h2 class="text-lg font-extrabold text-[var(--text-primary)]">5. Limitación de Responsabilidad</h2>
-          <p>
-            <strong>WSAICO</strong> procura mantener el sitio web disponible y libre de errores técnicos; sin embargo, no garantiza la disponibilidad ininterrumpida ante fallos de red, mantenimiento de infraestructura externa o fuerza mayor, ni se responsabiliza por el contenido de sitios web de terceros enlazados desde esta plataforma.
-          </p>
-        </section>
-
-        <section class="space-y-2.5">
-          <h2 class="text-lg font-extrabold text-[var(--text-primary)]">6. Legislación Aplicable y Jurisdicción</h2>
-          <p>
-            Estos Términos y Condiciones se rigen por las leyes de la <strong>República del Perú</strong>. Para cualquier consulta o controversia derivada del uso de este sitio web, puedes comunicarte primero al correo <a href={`mailto:${SITE_CONFIG.contact.email}`} class="font-semibold text-[var(--accent-primary)] underline">{SITE_CONFIG.contact.email}</a>.
-          </p>
-        </section>
-      </div>
-    </div>
-  </section>
-</BaseLayout>
+<LegalLayout title="Términos y condiciones | wsaico" heading="Términos y condiciones" description="Las reglas para usar wsaico.com y pedir un precio: qué te compromete y qué no, y de quién es cada cosa." updated="27 de diciembre de 2026">
+  <p>Estas reglas se aplican cuando usas wsaico.com, la web de {SITE_CONFIG.author.fullName}.</p>
+  <h2>Pedir un precio no te compromete</h2>
+  <p>Lo que lees aquí es informativo. Enviarme un mensaje o un formulario no es un contrato. El trabajo empieza cuando los dos aceptamos por escrito una propuesta con lo que incluye, los plazos y los pagos.</p>
+  <h2>De quién es cada cosa</h2>
+  <p>El nombre wsaico, su logotipo, los textos y el diseño de esta web son de {SITE_CONFIG.author.fullName}. No los copies ni los uses para vender sin mi permiso. Las marcas de clientes y de otras empresas que aparecen aquí son de sus dueños.</p>
+  <h2>Los sistemas que muestro</h2>
+  <p>Las pantallas de esta web usan datos de ejemplo. Si entras a uno de los sistemas para probarlo, no pongas datos reales de otras personas ni intentes vulnerarlo.</p>
+  <h2>Hasta dónde respondo</h2>
+  <p>Hago lo posible para que la web esté siempre en línea y sin errores, aunque no puedo garantizarlo. Tampoco respondo por el contenido de las páginas de terceros que enlazo.</p>
+  <h2>Qué ley se aplica</h2>
+  <p>La del Perú. Si hay un problema, escríbeme primero a <a href={`mailto:${mail}`}>{mail}</a> y buscamos una solución. Lee también la <a href="/politica-privacidad">política de privacidad</a> y la <a href="/politica-cookies">política de cookies</a>.</p>
+</LegalLayout>

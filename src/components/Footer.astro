@@ -1,0 +1,41 @@
+---
+import { SITE_CONFIG, wa } from '@/config/site';
+import Logo from './Logo.astro';
+import Wa from './Wa.astro';
+interface Props {
+  titulo?: string;
+  texto?: string;
+  mensaje?: string;
+}
+const {
+  titulo = '¿Qué parte de tu trabajo sigue en un cuaderno?',
+  texto = 'Cuéntamelo como se lo contarías a un amigo. Te respondo yo.',
+  mensaje = 'Hola Wilber, te cuento lo que necesito: ',
+} = Astro.props;
+const year = new Date().getFullYear();
+---
+
+<section class="go" id="contacto">
+  <h2>{titulo}</h2>
+  <p class="txt">{texto}</p>
+  <a class="btn g" href={wa(mensaje)}><Wa />Escríbeme por WhatsApp</a>
+  <div class="alt">
+    <a class="lnk" href={`tel:${SITE_CONFIG.contact.phone}`}>{SITE_CONFIG.contact.phoneDisplay}</a>
+    <a class="lnk" href={`mailto:${SITE_CONFIG.contact.email}`}>{SITE_CONFIG.contact.email}</a>
+    <a class="lnk" href="/cotizar">Prefiero un formulario</a>
+  </div>
+
+  <footer class="pf">
+    <Logo />
+    <nav class="cols" aria-label="Pie de página">
+      {SITE_CONFIG.nav.map((n) => <a href={n.href}>{n.label}</a>)}
+      <a href="/contacto">Contacto</a>
+      <a href={SITE_CONFIG.social.linkedin} rel="me">LinkedIn</a>
+      <a href={SITE_CONFIG.social.github} rel="me">GitHub</a>
+      <a href="/politica-privacidad">Privacidad</a>
+      <a href="/politica-cookies">Cookies</a>
+      <a href="/terminos">Términos</a>
+    </nav>
+    <small>© {year} {SITE_CONFIG.author.fullName}. Sistemas web y apps desde Junín, Perú. Las pantallas que ves en esta web usan datos de ejemplo.</small>
+  </footer>
+</section>

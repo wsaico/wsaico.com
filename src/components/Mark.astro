@@ -1,0 +1,9 @@
+---
+import { LETTERS, MARK_WIDTH } from '@/config/brand';
+const w = LETTERS[0];
+---
+
+<svg class="marca" viewBox={`0 0 ${MARK_WIDTH} 100`} aria-hidden="true" focusable="false">
+  <path fill="var(--m1)" fill-rule="evenodd" d={w.d}></path>
+  {w.dot && <circle cx={w.dot.cx} cy={w.dot.cy} r={w.dot.r} fill="var(--m2)" />}
+</svg>

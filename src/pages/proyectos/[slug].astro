@@ -1,34 +1,68 @@
 ---
 import { getCollection, render } from 'astro:content';
-import ProjectLayout from '@/layouts/ProjectLayout.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Art from '@/components/Art.astro';
+import Faq from '@/components/Faq.astro';
+import { wa } from '@/config/site';
+import { breadcrumb, faqSchema, projectSchema } from '@/lib/schema';
 
 export async function getStaticPaths() {
-  const projects = await getCollection('projects');
-  return projects.map((project) => ({
-    params: { slug: project.id },
-    props: { project },
-  }));
+  const all = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+  return all.map((project, i) => ({ params: { slug: project.id }, props: { project, next: all[(i + 1) % all.length] } }));
 }
 
-const { project } = Astro.props;
+const { project, next } = Astro.props;
+const d = project.data;
 const { Content } = await render(project);
+const path = `/proyectos/${project.id}`;
+const og = `proyectos/${project.id}`;
+const ask = d.ctaMessage ?? `Hola Wilber, vi ${d.title} en tu web y quiero algo parecido.`;
 ---
 
-<ProjectLayout
-  title={project.data.title}
-  subtitle={project.data.subtitle}
-  summary={project.data.summary}
-  problem={project.data.problem}
-  solution={project.data.solution}
-  result={project.data.result}
-  metrics={project.data.metrics}
-  stack={project.data.stack}
-  category={project.data.category}
-  liveUrl={project.data.liveUrl}
-  liveCtaQuestion={project.data.liveCtaQuestion}
-  liveCtaLabel={project.data.liveCtaLabel}
-  anonymizedNotice={project.data.anonymizedNotice}
-  slug={project.id}
+<BaseLayout
+  title={d.seoTitle}
+  description={d.seoDescription}
+  og={og}
+  ogAlt={`${d.title}, un proyecto de Wilber Saico`}
+  cabeceraOscura={d.art === 'ssoma'}
+  schemas={[
+    breadcrumb([['Proyectos', '/proyectos'], [d.title, path]]),
+    projectSchema({ name: d.title, description: d.seoDescription, path, og, url: d.url, web: d.website }),
+    ...(d.faqs.length ? [faqSchema(d.faqs)] : []),
+  ]}
+  cierre={{ titulo: d.kind === 'cliente' ? '¿Quieres algo así para tu negocio?' : d.cta ? '¿Te lo muestro en vivo?' : '¿Tienes algo parecido en mente?', texto: 'Escríbeme y conversamos. Te respondo yo.', mensaje: ask }}
 >
-  <Content />
-</ProjectLayout>
+  <article>
+    <div class="ph sis" style={`--bg:${d.bg};--fg:${d.fg};--bf:${d.art === 'ssoma' ? '#1d1a2b' : '#fff'};--dot:${d.dot};view-transition-name:p-${project.id}`}>
+      <div class="txt">
+        <span class="st"><i></i>{d.status}</span>
+        <h1 class="m">{d.title}</h1>
+        <p class="ld">{d.line}</p>
+        <div class="row">
+          {d.cta && <a class="btn" href={wa(ask)}>{d.cta}</a>}
+          {d.url && <a class={d.cta ? 'lnk' : 'btn'} href={d.url}>{d.urlLabel}</a>}
+        </div>
+      </div>
+      <Art project={project} first />
+    </div>
+
+    <section class="sec par"><h2>Por qué existe</h2><div class="cuerpo prosa"><Content /></div></section>
+
+    <section class="sec">
+      <h2>Qué hace</h2>
+      <ul class="fun">{d.points.map((p) => <li><h3>{p.t}</h3><p>{p.d}</p></li>)}</ul>
+      {d.gallery.length > 0 && (
+        <ul class="tira" tabindex="0" aria-label={`Pantallas de ${d.title}`}>
+          {d.gallery.map((g) => <li><img src={g.src} width="640" height="1138" alt={g.alt} loading="lazy" /></li>)}
+        </ul>
+      )}
+      <p class="stackl">Hecho con: {d.stack}</p>
+    </section>
+
+    {d.faqs.length > 0 && <section class="sec par"><h2>Lo que suelen preguntar</h2><Faq items={d.faqs} /></section>}
+  </article>
+
+  <a class="sig-p" href={`/proyectos/${next.id}`} style={`--bg:${next.data.bg};--fg:${next.data.fg};view-transition-name:p-${next.id}`}>
+    Siguiente proyecto<b>{next.data.title}</b>
+  </a>
+</BaseLayout>

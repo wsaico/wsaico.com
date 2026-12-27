@@ -1,54 +1,141 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import QuoteWizard from '@/components/islands/QuoteWizard';
-import SectionHeader from '@/components/ui/SectionHeader.astro';
+import PageHead from '@/components/PageHead.astro';
+import Wa from '@/components/Wa.astro';
+import { PROJECT_TYPES, TIMELINES } from '@/lib/form-schema';
 import { SITE_CONFIG } from '@/config/site';
-
-const initialService = Astro.url.searchParams.get('servicio') ?? '';
-const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
+import { breadcrumb } from '@/lib/schema';
+const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
 ---
 
 <BaseLayout
-  title="Solicitar Cotización | WSAICO"
-  description="Cuéntame qué sistema web, plataforma SSOMA o aplicación móvil necesitas. Recibe una propuesta clara por hitos en menos de 24 horas."
+  title="Pide un precio para tu sistema, app o web | wsaico"
+  description="Cuéntame qué necesitas y te respondo con un precio por escrito. Son cinco preguntas y las lee Wilber Saico, sin intermediarios."
+  og="cotizar"
+  schemas={[breadcrumb([['Pedir un precio', '/cotizar']])]}
+  cierre={{ titulo: '¿Más fácil por WhatsApp?', texto: 'También sirve un audio contándome lo que pasa.' }}
 >
-  <section class="py-14 sm:py-20">
-    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-      <SectionHeader
-        eyebrow="Cotización Guiada"
-        title="Cuéntame sobre tu proyecto en 4 pasos rápidos."
-        description="Sin compromisos ni letras pequeñas. También puedes escribirme directo por WhatsApp si prefieres conversar ahora."
-      />
+  <PageHead title="Cuéntame qué necesitas" medio lead="Con esto te respondo con un precio por escrito. No tienes que usar palabras técnicas." />
 
-      <div class="mt-10">
-        <QuoteWizard client:load initialService={initialService} />
+  <form class="form" id="form" novalidate data-wa={SITE_CONFIG.contact.phone.replace('+', '')}>
+    <fieldset>
+      <legend>¿Qué estás buscando?</legend>
+      <div class="chips">
+        {PROJECT_TYPES.map((t) => <label><input class="sr" type="radio" name="projectType" value={t.label} data-id={t.id} /><span>{t.label}</span></label>)}
       </div>
-
-      {
-        turnstileSiteKey && (
-          <div class="cf-turnstile mt-4" data-sitekey={turnstileSiteKey} data-theme="dark" />
-        )
-      }
-
-      <div class="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 text-sm">
-        <p class="text-[var(--text-secondary)]">
-          ¿Prefieres hablar directamente con Wilber Saico?
-        </p>
-        <a
-          href={SITE_CONFIG.contact.whatsappUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="font-semibold text-[var(--accent-primary)] hover:underline"
-        >
-          WhatsApp: {SITE_CONFIG.contact.phoneDisplay} →
-        </a>
-      </div>
+    </fieldset>
+    <div>
+      <label class="et" for="problemSummary">¿Qué pasa hoy y qué te gustaría?</label>
+      <textarea id="problemSummary" name="problemSummary" maxlength="3000" placeholder="Por ejemplo: apunto las ventas en un cuaderno y cada domingo las paso a Excel."></textarea>
     </div>
-  </section>
+    <fieldset>
+      <legend>¿Para cuándo?</legend>
+      <div class="chips">{TIMELINES.map((t) => <label><input class="sr" type="radio" name="timeline" value={t} /><span>{t}</span></label>)}</div>
+    </fieldset>
+    <fieldset>
+      <legend>¿A quién le respondo?</legend>
+      <div class="dos">
+        <label class="cam">Tu nombre<input id="fullName" name="fullName" autocomplete="name" maxlength="120" /></label>
+        <label class="cam">Tu negocio, si tienes<input id="company" name="company" autocomplete="organization" maxlength="120" /></label>
+        <label class="cam">Tu WhatsApp<input id="whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" maxlength="25" /></label>
+        <label class="cam">Tu correo, si prefieres<input id="email" name="email" type="email" autocomplete="email" maxlength="160" /></label>
+      </div>
+    </fieldset>
+    <label class="trampa" aria-hidden="true">No llenes esto<input name="web" tabindex="-1" autocomplete="off" /></label>
+    <label class="ok-l"><input type="checkbox" id="consent" name="consent" /><span>Acepto que uses estos datos para responderme, como explica la <a href="/politica-privacidad">política de privacidad</a>.</span></label>
+    {siteKey && <div class="cf-turnstile" data-sitekey={siteKey} data-theme="light"></div>}
+    <div class="aviso" id="aviso" role="alert" hidden>
+      <p id="aviso-t"></p>
+      <a class="btn" id="aviso-wa" href={SITE_CONFIG.contact.whatsappUrl}><Wa />Enviarlo por WhatsApp</a>
+    </div>
+    <div class="row"><button class="btn g" type="submit" id="enviar">Enviar</button><a class="lnk" id="por-wa" href={SITE_CONFIG.contact.whatsappUrl}>Prefiero enviarlo por WhatsApp</a></div>
+    <noscript><p>Para enviar el formulario hace falta JavaScript. También puedes escribirme por WhatsApp al {SITE_CONFIG.contact.phoneDisplay}.</p></noscript>
+  </form>
 
-  {
-    turnstileSiteKey && (
-      <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer />
-    )
-  }
+  {siteKey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
 </BaseLayout>
+
+<script>
+  const form = document.getElementById('form') as HTMLFormElement;
+  const aviso = document.getElementById('aviso') as HTMLDivElement;
+  const texto = document.getElementById('aviso-t') as HTMLParagraphElement;
+  const enviar = document.getElementById('enviar') as HTMLButtonElement;
+  const links = [document.getElementById('aviso-wa'), document.getElementById('por-wa')] as HTMLAnchorElement[];
+
+  // si viene de la página de un servicio, ya queda elegido
+  const servicio = new URLSearchParams(location.search).get('servicio');
+  form.querySelectorAll<HTMLInputElement>('[data-id]').forEach((i) => (i.checked = i.dataset.id === servicio));
+
+  const leer = () => {
+    const f = new FormData(form);
+    const v = (k: string) => String(f.get(k) ?? '').trim();
+    return {
+      projectType: v('projectType'), problemSummary: v('problemSummary'), timeline: v('timeline') || 'No indicado',
+      fullName: v('fullName'), company: v('company'), whatsapp: v('whatsapp'), email: v('email'), web: v('web'),
+      consent: (document.getElementById('consent') as HTMLInputElement).checked,
+      turnstileToken: v('cf-turnstile-response'), sourceUrl: location.href.slice(0, 300),
+    };
+  };
+
+  // el mismo mensaje, listo para WhatsApp
+  const prepararWa = () => {
+    const d = leer();
+    const partes = [
+      d.fullName ? `Hola Wilber, soy ${d.fullName}${d.company ? ` de ${d.company}` : ''}.` : 'Hola Wilber.',
+      d.projectType && `Busco: ${d.projectType}.`, d.problemSummary, d.timeline !== 'No indicado' && `Para cuándo: ${d.timeline}.`,
+    ].filter(Boolean);
+    const href = `https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(partes.join('\n'))}`;
+    links.forEach((a) => (a.href = href));
+  };
+  form.addEventListener('input', prepararWa);
+  prepararWa();
+
+  const avisar = (t: string, conWa = false) => {
+    texto.textContent = t;
+    links[0].hidden = !conWa;
+    links[0].style.display = conWa ? '' : 'none';
+    aviso.hidden = false;
+    aviso.scrollIntoView({ block: 'center' });
+  };
+
+  const revisar = (d: ReturnType<typeof leer>): [string, string] | null => {
+    if (!d.projectType) return ['projectType', 'Elige qué estás buscando. Si no lo tienes claro, marca «Todavía no lo sé».'];
+    if (d.problemSummary.length < 10) return ['problemSummary', 'Cuéntame un poco más, con una o dos frases basta.'];
+    if (d.fullName.length < 2) return ['fullName', 'Me falta tu nombre.'];
+    if (!/^[+\d][\d\s()-]{6,24}$/.test(d.whatsapp)) return ['whatsapp', 'Revisa tu número de WhatsApp.'];
+    if (d.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) return ['email', 'Revisa tu correo.'];
+    if (!d.consent) return ['consent', 'Marca la casilla para que pueda usar tus datos y responderte.'];
+    return null;
+  };
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    aviso.hidden = true;
+    form.querySelectorAll('[aria-invalid]').forEach((n) => n.removeAttribute('aria-invalid'));
+    const datos = leer();
+    const falta = revisar(datos);
+    if (falta) {
+      avisar(falta[1]);
+      const campo = form.querySelector<HTMLElement>(`[name="${falta[0]}"]`);
+      campo?.setAttribute('aria-invalid', 'true');
+      campo?.focus({ preventScroll: true });
+      return;
+    }
+    enviar.disabled = true;
+    enviar.textContent = 'Enviando…';
+    try {
+      const r = await fetch('/api/cotizar', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(datos) });
+      const j = await r.json().catch(() => ({ ok: false }));
+      if (r.ok && j.ok) {
+        location.href = '/gracias';
+        return;
+      }
+      if (r.status === 400) avisar(Object.values<string[]>(j.errors ?? {})[0]?.[0] ?? j.message ?? 'Falta corregir algo.');
+      else avisar(`${j.message ?? 'Tu mensaje no salió por aquí.'} Lo que escribiste no se pierde: envíamelo por WhatsApp con un toque.`, true);
+    } catch {
+      avisar('Parece que no hay conexión. Lo que escribiste no se pierde: envíamelo por WhatsApp con un toque.', true);
+    }
+    enviar.disabled = false;
+    enviar.textContent = 'Enviar';
+  });
+</script>

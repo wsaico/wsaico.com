@@ -1,30 +1,21 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
+const faqs = z.array(z.object({ question: z.string(), answer: z.string() })).default([]);
+
 const services = defineCollection({
   loader: glob({ pattern: '**/*.mdx', base: './src/content/services' }),
   schema: z.object({
     title: z.string(),
-    shortTitle: z.string(),
-    description: z.string(),
-    seoTitle: z.string(),
-    seoDescription: z.string(),
+    line: z.string(),
+    seoTitle: z.string().max(62),
+    seoDescription: z.string().max(165),
     order: z.number(),
-    featured: z.boolean().default(true),
-    bentoSpan: z.enum(['wide', 'tall', 'normal']).default('normal'),
-    category: z.string(),
-    targetAudience: z.array(z.string()),
-    deliverables: z.array(z.string()),
-    stack: z.array(z.string()),
-    relatedProjectSlugs: z.array(z.string()).default([]),
-    faqs: z
-      .array(
-        z.object({
-          question: z.string(),
-          answer: z.string(),
-        }),
-      )
-      .default([]),
+    fits: z.array(z.string()),
+    gets: z.array(z.string()),
+    stack: z.string(),
+    projects: z.array(z.string()).default([]),
+    faqs,
   }),
 });
 
@@ -32,27 +23,29 @@ const projects = defineCollection({
   loader: glob({ pattern: '**/*.mdx', base: './src/content/projects' }),
   schema: z.object({
     title: z.string(),
-    subtitle: z.string(),
-    summary: z.string(),
-    problem: z.string(),
-    solution: z.string(),
-    result: z.string(),
-    metrics: z.array(z.string()).default([]),
-    stack: z.array(z.string()),
-    category: z.enum([
-      'Sistemas Web',
-      'SSOMA y Campo',
-      'Operaciones',
-      'Finanzas',
-      'SEO y Medios',
-    ]),
-    liveUrl: z.string().url().optional(),
-    liveCtaQuestion: z.string().optional(),
-    liveCtaLabel: z.string().optional(),
+    kind: z.enum(['propio', 'cliente']),
+    status: z.string(),
+    line: z.string(),
+    seoTitle: z.string().max(62),
+    seoDescription: z.string().max(165),
+    /** Colores de su tarjeta. */
+    bg: z.string(),
+    fg: z.string().default('#17151f'),
+    dot: z.string().default('#1f9d61'),
+    /** Dibujo de la tarjeta. */
+    art: z.enum(['gestor', 'kumalio', 'ssoma', 'web', 'checklist', 'presupuesto', 'captura']),
+    shot: z.object({ src: z.string(), width: z.number(), height: z.number(), alt: z.string() }).optional(),
+    url: z.string().url().optional(),
+    urlLabel: z.string().optional(),
+    cta: z.string().optional(),
+    ctaMessage: z.string().optional(),
     featured: z.boolean().default(false),
-    order: z.number().default(99),
-    date: z.coerce.date(),
-    anonymizedNotice: z.string().optional(),
+    order: z.number(),
+    points: z.array(z.object({ t: z.string(), d: z.string() })),
+    gallery: z.array(z.object({ src: z.string(), alt: z.string() })).default([]),
+    stack: z.string(),
+    website: z.boolean().default(false),
+    faqs,
   }),
 });
 
@@ -60,18 +53,10 @@ const blog = defineCollection({
   loader: glob({ pattern: '**/*.mdx', base: './src/content/blog' }),
   schema: z.object({
     title: z.string(),
-    description: z.string(),
-    category: z.enum([
-      'Sistemas a Medida',
-      'SSOMA y SST Perú',
-      'Arquitectura Web',
-      'SEO y Rendimiento',
-    ]),
-    tags: z.array(z.string()).default([]),
-    author: z.string().default('Wilber Saico'),
+    seoTitle: z.string().max(62),
+    description: z.string().max(165),
     pubDate: z.coerce.date(),
     updatedDate: z.coerce.date().optional(),
-    featured: z.boolean().default(false),
     relatedServiceSlug: z.string().optional(),
   }),
 });

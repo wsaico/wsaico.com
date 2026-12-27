@@ -3,53 +3,36 @@ export interface NavItem {
   href: string;
 }
 
+const PHONE = '51930289521';
+
+/** Enlace de WhatsApp con el mensaje ya escrito. */
+export const wa = (text: string) => `https://wa.me/${PHONE}?text=${encodeURIComponent(text)}`;
+
 export const SITE_CONFIG = {
-  name: 'WSAICO',
-  legalName: 'WSAICO — Tecnología y Soluciones Digitales',
-  tagline: 'Tecnología y Soluciones Digitales',
-  domain: 'https://wsaico.com',
+  name: 'wsaico',
+  // La dirección real del sitio es con www (sin www redirige aquí).
+  domain: 'https://www.wsaico.com',
   locale: 'es_PE',
-  lang: 'es',
+  lang: 'es-PE',
   author: {
+    /** Nombre que se ve en la web. */
     name: 'Wilber Saico',
-    role: 'Arquitecto de Software Full-Stack',
-    experienceYears: '+10',
-    headline: 'Más de 10 años desarrollando software a medida con código limpio y tecnología actual.',
+    /** Nombre completo, para buscadores y páginas legales. */
+    fullName: 'Wilber Saico Suni',
+    role: 'Desarrollador de sistemas web y apps',
   },
   contact: {
     email: 'wilber@wsaico.com',
-    phone: '+51930289521',
-    phoneDisplay: '+51 930 289 521',
-    whatsappUrl:
-      'https://wa.me/51930289521?text=Hola%20Wilber%2C%20vengo%20de%20wsaico.com%20y%20quiero%20conversar%20sobre%20un%20proyecto.',
-    location: {
-      city: 'Lima',
-      region: 'Perú',
-      country: 'Perú',
-      countryCode: 'PE',
-    },
-  },
-  flagshipSystems: {
-    gestor360: {
-      name: 'Gestor 360°',
-      url: 'https://gestor360.lat',
-      ctaQuestion: '¿Quieres probar Gestor 360°?',
-      ctaAction: 'Explorar plataforma',
-    },
-    inspector360: {
-      name: 'Inspector 360°',
-      url: 'https://inspector360.vercel.app',
-      ctaQuestion: '¿Quieres probar Inspector 360° para inspecciones de campo y equipos?',
-      ctaAction: 'Probar plataforma',
-    },
+    phone: `+${PHONE}`,
+    phoneDisplay: '930 289 521',
+    whatsappUrl: wa('Hola Wilber, vi tu web y quiero contarte lo que necesito.'),
   },
   nav: [
-    { label: 'Servicios', href: '/servicios' },
     { label: 'Proyectos', href: '/proyectos' },
-    { label: 'Proceso', href: '/proceso' },
+    { label: 'Servicios', href: '/servicios' },
+    { label: 'Cómo trabajo', href: '/proceso' },
     { label: 'Sobre mí', href: '/sobre-mi' },
     { label: 'Blog', href: '/blog' },
-    { label: 'Contacto', href: '/contacto' },
   ] satisfies NavItem[],
   social: {
     github: 'https://github.com/wsaico',

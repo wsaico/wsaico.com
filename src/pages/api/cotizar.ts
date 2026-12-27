@@ -1,128 +1,119 @@
 import type { APIRoute } from 'astro';
 import { createClient } from '@supabase/supabase-js';
 import { Resend } from 'resend';
-import { quoteFormSchema } from '@/lib/form-schema';
+import { quoteFormSchema, type QuoteFormInput } from '@/lib/form-schema';
 import { SITE_CONFIG } from '@/config/site';
 
 export const prerender = false;
 
+const json = (status: number, body: Record<string, unknown>) =>
+  new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
+
+const esc = (s: string) =>
+  s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c] as string);
+
+const oneLine = (s: string) => s.replace(/[\r\n]+/g, ' ').trim();
+
 async function verifyTurnstile(token: string, secret: string | undefined): Promise<boolean> {
-  if (!secret) return true; // En desarrollo local sin secret configurado
+  if (!secret) return true;
   if (!token) return false;
-
-  const formData = new URLSearchParams();
-  formData.append('secret', secret);
-  formData.append('response', token);
-
   const res = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
     method: 'POST',
-    body: formData,
+    body: new URLSearchParams({ secret, response: token }),
   });
   const data = (await res.json()) as { success?: boolean };
   return Boolean(data.success);
 }
 
-export const POST: APIRoute = async ({ request }) => {
-  try {
-    const body = await request.json();
-    const parsed = quoteFormSchema.safeParse(body);
+/** Guarda la solicitud. Devuelve true solo si quedó guardada. */
+async function save(data: QuoteFormInput): Promise<boolean> {
+  const url = import.meta.env.SUPABASE_URL;
+  const key = import.meta.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!url || !key) return false;
+  const { error } = await createClient(url, key).from('quote_requests').insert({
+    project_type: data.projectType,
+    features: [],
+    problem_summary: data.problemSummary,
+    timeline: data.timeline,
+    budget_range: null,
+    full_name: data.fullName,
+    company: data.company,
+    whatsapp: data.whatsapp,
+    email: data.email,
+    source_url: data.sourceUrl,
+  });
+  if (error) console.error('No se guardó la solicitud:', error.message);
+  return !error;
+}
 
-    if (!parsed.success) {
-      return new Response(
-        JSON.stringify({
-          ok: false,
-          message: 'Revisa los campos ingresados.',
-          errors: parsed.error.flatten().fieldErrors,
-        }),
-        { status: 400, headers: { 'Content-Type': 'application/json' } },
-      );
-    }
+/** Avisa a Wilber por correo. Devuelve true solo si el correo salió. */
+async function notify(data: QuoteFormInput): Promise<boolean> {
+  const key = import.meta.env.RESEND_API_KEY;
+  if (!key) return false;
+  const resend = new Resend(key);
+  const from = import.meta.env.RESEND_FROM_EMAIL || `wsaico <${SITE_CONFIG.contact.email}>`;
+  const digits = data.whatsapp.replace(/\D/g, '');
+  const phone = digits.length === 9 ? `51${digits}` : digits;
 
-    const data = parsed.data;
-    const turnstileOk = await verifyTurnstile(
-      data.turnstileToken,
-      import.meta.env.TURNSTILE_SECRET_KEY,
-    );
-
-    if (!turnstileOk) {
-      return new Response(
-        JSON.stringify({ ok: false, message: 'Verificación de seguridad inválida. Intenta nuevamente.' }),
-        { status: 403, headers: { 'Content-Type': 'application/json' } },
-      );
-    }
-
-    // 1. Persistencia en Supabase (si las variables están configuradas)
-    const supabaseUrl = import.meta.env.SUPABASE_URL;
-    const supabaseKey = import.meta.env.SUPABASE_SERVICE_ROLE_KEY;
-    if (supabaseUrl && supabaseKey) {
-      const supabase = createClient(supabaseUrl, supabaseKey);
-      const { error: dbError } = await supabase.from('quote_requests').insert({
-        project_type: data.projectType,
-        features: data.features,
-        problem_summary: data.problemSummary,
-        timeline: data.timeline,
-        budget_range: data.budgetRange,
-        full_name: data.fullName,
-        company: data.company,
-        whatsapp: data.whatsapp,
-        email: data.email,
-        source_url: data.sourceUrl,
-      });
-      if (dbError) {
-        console.error('Supabase insert error:', dbError.message);
-      }
-    }
-
-    // 2. Envío de correos vía Resend
-    const resendKey = import.meta.env.RESEND_API_KEY;
-    const fromEmail = import.meta.env.RESEND_FROM_EMAIL || `WSAICO <${SITE_CONFIG.contact.email}>`;
-    if (resendKey) {
-      const resend = new Resend(resendKey);
-      const cleanPhone = data.whatsapp.replace(/[^\d]/g, '');
-
-      await Promise.all([
-        resend.emails.send({
-          from: fromEmail,
-          to: [SITE_CONFIG.contact.email],
-          replyTo: data.email,
-          subject: `Nueva cotización: ${data.projectType} — ${data.fullName}`,
-          html: `
-            <h2>Nueva solicitud desde wsaico.com</h2>
-            <p><strong>Cliente:</strong> ${data.fullName} ${data.company ? `(${data.company})` : ''}</p>
-            <p><strong>Correo:</strong> ${data.email}</p>
-            <p><strong>WhatsApp:</strong> <a href="https://wa.me/${cleanPhone}">${data.whatsapp}</a></p>
-            <p><strong>Tipo de proyecto:</strong> ${data.projectType}</p>
-            <p><strong>Módulos seleccionados:</strong> ${data.features.join(', ') || 'No especificado'}</p>
-            <p><strong>Plazo:</strong> ${data.timeline}</p>
-            <p><strong>Rango referencial:</strong> ${data.budgetRange}</p>
-            <p><strong>Detalle del problema:</strong></p>
-            <p>${data.problemSummary}</p>
-          `,
-        }),
-        resend.emails.send({
-          from: fromEmail,
-          to: [data.email],
-          subject: 'Recibimos tu solicitud de cotización — WSAICO',
-          html: `
-            <p>Hola ${data.fullName},</p>
-            <p>Gracias por escribir a <strong>WSAICO (${SITE_CONFIG.legalName})</strong>.</p>
-            <p>Ya recibí los detalles sobre tu proyecto de <strong>${data.projectType}</strong>. Revisaré tu requerimiento y me pondré en contacto contigo por correo o WhatsApp en menos de 24 horas hábiles.</p>
-            <p>Si deseas adelantar algún detalle, puedes responder este correo o escribirme directamente al ${SITE_CONFIG.contact.phoneDisplay}.</p>
-            <p>Atentamente,<br/><strong>Wilber Saico</strong><br/>Arquitecto de Software · wsaico.com</p>
-          `,
-        }),
-      ]);
-    }
-
-    return new Response(JSON.stringify({ ok: true }), {
-      status: 200,
-      headers: { 'Content-Type': 'application/json' },
-    });
-  } catch (err) {
-    console.error('Error en /api/cotizar:', err);
-    return new Response(
-      JSON.stringify({ ok: false, message: 'No se pudo procesar la solicitud en este momento.' }),
-      { status: 500, headers: { 'Content-Type': 'application/json' } },
-    );
+  const { error } = await resend.emails.send({
+    from,
+    to: [SITE_CONFIG.contact.email],
+    ...(data.email ? { replyTo: data.email } : {}),
+    subject: oneLine(`${data.fullName} te escribió: ${data.projectType}`),
+    html: `<h2>${esc(data.fullName)}${data.company ? ` (${esc(data.company)})` : ''}</h2>
+<p><b>Necesita:</b> ${esc(data.projectType)}<br><b>Para cuándo:</b> ${esc(data.timeline)}</p>
+<p style="white-space:pre-wrap">${esc(data.problemSummary)}</p>
+<p><a href="https://wa.me/${phone}">Responder por WhatsApp: ${esc(data.whatsapp)}</a>${data.email ? `<br>${esc(data.email)}` : ''}</p>`,
+  });
+  if (error) {
+    console.error('No salió el aviso:', error.message);
+    return false;
   }
+
+  if (data.email) {
+    const copy = await resend.emails.send({
+      from,
+      to: [data.email],
+      replyTo: SITE_CONFIG.contact.email,
+      subject: 'Ya me llegó tu mensaje',
+      html: `<p>Hola, ${esc(data.fullName)}:</p>
+<p>Ya me llegó lo que me contaste. Lo leo y te respondo por aquí o por WhatsApp.</p>
+<p>Si quieres adelantarme algo, contesta este correo o escríbeme al ${SITE_CONFIG.contact.phoneDisplay}.</p>
+<p>Wilber Saico<br><a href="${SITE_CONFIG.domain}">wsaico.com</a></p>`,
+    });
+    if (copy.error) console.error('No salió la confirmación:', copy.error.message);
+  }
+  return true;
+}
+
+export const POST: APIRoute = async ({ request }) => {
+  let body: unknown;
+  try {
+    body = await request.json();
+  } catch {
+    return json(400, { ok: false, message: 'No pude leer el formulario.' });
+  }
+
+  const parsed = quoteFormSchema.safeParse(body);
+  if (!parsed.success) {
+    return json(400, { ok: false, message: 'Falta corregir algo.', errors: parsed.error.flatten().fieldErrors });
+  }
+  const data = parsed.data;
+  if (data.web) return json(200, { ok: true });
+
+  try {
+    if (!(await verifyTurnstile(data.turnstileToken, import.meta.env.TURNSTILE_SECRET_KEY))) {
+      return json(403, { ok: false, message: 'No se pudo comprobar que eres una persona. Vuelve a intentarlo.' });
+    }
+    const [saved, sent] = await Promise.all([
+      save(data).catch((e) => (console.error('No se guardó la solicitud:', e), false)),
+      notify(data).catch((e) => (console.error('No salió el aviso:', e), false)),
+    ]);
+    // Solo se confirma si la solicitud llegó a algún lado.
+    if (saved || sent) return json(200, { ok: true });
+    console.error('La solicitud no llegó: revisa las claves de Supabase y Resend.');
+  } catch (e) {
+    console.error('Error en /api/cotizar:', e);
+  }
+  return json(502, { ok: false, message: 'Tu mensaje no salió por aquí.' });
 };

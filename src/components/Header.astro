@@ -1,0 +1,58 @@
+---
+import { SITE_CONFIG } from '@/config/site';
+import Logo from './Logo.astro';
+import Wa from './Wa.astro';
+interface Props {
+  oscuro?: boolean;
+}
+const { oscuro = false } = Astro.props;
+const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const actual = (href: string) => (path === href || path.startsWith(`${href}/`) ? 'page' : undefined);
+---
+
+<header class:list={['top', { oscuro }]} style={oscuro ? 'color:#f3f0ff' : undefined}>
+  <a href="/" aria-label="wsaico, ir al inicio"><Logo decorativo /></a>
+  <nav aria-label="Principal">
+    {SITE_CONFIG.nav.map((n) => <a href={n.href} aria-current={actual(n.href)}>{n.label}</a>)}
+  </nav>
+  <div class="fin">
+    <a class="btn s" href={SITE_CONFIG.contact.whatsappUrl} style={oscuro ? 'background:#f3f0ff;color:#17151f' : undefined}><Wa />Escríbeme</a>
+    <button class="m" type="button" id="abrir-menu" aria-label="Abrir el menú"><i></i><i></i></button>
+  </div>
+</header>
+
+<dialog class="menu" id="menu" aria-label="Menú">
+  <div class="cab">
+    <Logo decorativo />
+    <button class="x" type="button" id="cerrar-menu" aria-label="Cerrar el menú">×</button>
+  </div>
+  <nav aria-label="Menú">
+    <a href="/" style="--q:0" aria-current={path === '/' ? 'page' : undefined}><span>Inicio</span></a>
+    {SITE_CONFIG.nav.map((n, i) => <a href={n.href} style={`--q:${i + 1}`} aria-current={actual(n.href)}><span>{n.label}</span></a>)}
+    <a href="/contacto" style={`--q:${SITE_CONFIG.nav.length + 1}`} aria-current={actual('/contacto')}><span>Contacto</span></a>
+  </nav>
+  <div class="pie">
+    <a class="btn" style="background:var(--a);color:var(--k)" href={SITE_CONFIG.contact.whatsappUrl}><Wa />{SITE_CONFIG.contact.phoneDisplay}</a>
+  </div>
+</dialog>
+
+<script>
+  const menu = document.getElementById('menu') as HTMLDialogElement | null;
+  document.getElementById('abrir-menu')?.addEventListener('click', () => menu?.showModal());
+  document.getElementById('cerrar-menu')?.addEventListener('click', () => menu?.close());
+
+  // la cabecera reaparece al subir
+  const top = document.querySelector<HTMLElement>('.top');
+  const fab = document.querySelector<HTMLElement>('.fab');
+  let y = window.scrollY;
+  const mira = () => {
+    const n = window.scrollY;
+    if (Math.abs(n - y) > 6 || n < 200) {
+      top?.classList.toggle('fijo', n > 420 && n < y);
+      y = n;
+    }
+    fab?.classList.toggle('ver', n > 500);
+  };
+  window.addEventListener('scroll', mira, { passive: true });
+  mira();
+</script>

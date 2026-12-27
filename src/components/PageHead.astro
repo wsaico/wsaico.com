@@ -1,0 +1,21 @@
+---
+import Mark from './Mark.astro';
+interface Props {
+  title: string;
+  /** Título más largo, con letra un poco menor. */
+  medio?: boolean;
+  lead?: string;
+  volver?: { href: string; label: string };
+}
+const { title, medio = false, lead, volver } = Astro.props;
+---
+
+<div class="ph">
+  <Mark />
+  <div>
+    {volver && <a class="volver" href={volver.href}><span aria-hidden="true">←</span>{volver.label}</a>}
+    <h1 class={medio ? 'm' : undefined}><span class="ln"><span>{title}</span></span></h1>
+    {lead && <p class="ld">{lead}</p>}
+    <slot />
+  </div>
+</div>

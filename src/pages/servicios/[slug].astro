@@ -1,30 +1,41 @@
 ---
 import { getCollection, render } from 'astro:content';
-import ServiceLayout from '@/layouts/ServiceLayout.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHead from '@/components/PageHead.astro';
+import Tile from '@/components/Tile.astro';
+import Faq from '@/components/Faq.astro';
+import { wa } from '@/config/site';
+import { breadcrumb, faqSchema, serviceSchema } from '@/lib/schema';
 
 export async function getStaticPaths() {
-  const services = await getCollection('services');
-  return services.map((service) => ({
-    params: { slug: service.id },
-    props: { service },
-  }));
+  return (await getCollection('services')).map((service) => ({ params: { slug: service.id }, props: { service } }));
 }
 
 const { service } = Astro.props;
+const d = service.data;
 const { Content } = await render(service);
+const path = `/servicios/${service.id}`;
+const all = await getCollection('projects');
+const related = d.projects.map((id) => all.find((p) => p.id === id)).filter((p) => p !== undefined);
+const ask = `Hola Wilber, quiero preguntarte por: ${d.title.toLowerCase()}.`;
 ---
 
-<ServiceLayout
-  title={service.data.title}
-  description={service.data.description}
-  seoTitle={service.data.seoTitle}
-  seoDescription={service.data.seoDescription}
-  category={service.data.category}
-  targetAudience={service.data.targetAudience}
-  deliverables={service.data.deliverables}
-  stack={service.data.stack}
-  faqs={service.data.faqs}
-  slug={service.id}
+<BaseLayout
+  title={d.seoTitle}
+  description={d.seoDescription}
+  og={`servicios/${service.id}`}
+  schemas={[breadcrumb([['Servicios', '/servicios'], [d.title, path]]), serviceSchema({ name: d.title, description: d.seoDescription, path }), faqSchema(d.faqs)]}
+  cierre={{ titulo: '¿Lo conversamos?', texto: 'Cuéntame tu caso por WhatsApp. Te respondo yo.', mensaje: ask }}
 >
-  <Content />
-</ServiceLayout>
+  <PageHead title={d.title} medio lead={d.line} volver={{ href: '/servicios', label: 'Servicios' }}>
+    <div class="row"><a class="btn" href={wa(ask)}>Pregúntame por esto</a><a class="lnk" href={`/cotizar?servicio=${service.id}`}>Pedir un precio</a></div>
+  </PageHead>
+
+  <section class="sec par"><h2>Te sirve si…</h2><ul class="simple">{d.fits.map((f) => <li>{f}</li>)}</ul></section>
+  <section class="sec par"><h2>Cómo lo hago</h2><div class="cuerpo prosa"><Content /></div></section>
+  <section class="sec par"><h2>Lo que recibes</h2><div><ul class="simple">{d.gets.map((g) => <li>{g}</li>)}</ul><p class="stackl">{d.stack}</p></div></section>
+  <section class="sec par"><h2>Preguntas</h2><Faq items={d.faqs} /></section>
+  {related.length > 0 && (
+    <section class="more"><h2>Míralo en uso</h2><ul class="tiles">{related.map((p) => <Tile project={p} />)}</ul></section>
+  )}
+</BaseLayout>

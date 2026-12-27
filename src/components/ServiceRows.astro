@@ -1,0 +1,8 @@
+---
+import { getCollection } from 'astro:content';
+const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<ul>
+  {services.map((s) => <li><a href={`/servicios/${s.id}`}><h3>{s.data.title}</h3><p>{s.data.line}</p></a></li>)}
+</ul>

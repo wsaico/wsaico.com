@@ -1,0 +1,52 @@
+---
+import type { CollectionEntry } from 'astro:content';
+interface Props {
+  project: CollectionEntry<'projects'>;
+  /** La imagen es lo primero que se ve de la página. */
+  first?: boolean;
+}
+const { project, first = false } = Astro.props;
+const { art, shot, title } = project.data;
+const load = first ? 'eager' : 'lazy';
+const items = ['Llantas y frenos', 'Extintor vigente', 'Firma del inspector'];
+---
+
+{art === 'gestor' && (
+  <div class="pic"><img class="gx2 fl" src="/img/gestor.webp" width="760" height="1119" alt="App de Gestor360 con el rol del mes, datos de ejemplo" loading={load} /></div>
+)}
+{art === 'kumalio' && (
+  <div class="pic">
+    <img class="tel fl" src="/img/kum-tel.webp" width="540" height="1103" alt="App del socio de Kumalio con la meta de la semana y la membresía" loading={load} />
+    <img class="oso" src="/img/kum-oso.webp" width="393" height="640" alt="La mascota de Kumalio, un oso con ropa deportiva" loading={load} />
+  </div>
+)}
+{art === 'ssoma' && (
+  <div class="pic">
+    <div class="tab fl">
+      <b>Tablero de cumplimiento</b>
+      <ul><li>Inspecciones del mes<span>Al día</span></li><li>Charlas de seguridad<span>Al día</span></li><li>Exámenes médicos<span>Por vencer</span></li></ul>
+    </div>
+    <div class="sig" aria-hidden="true">
+      <small>Firma del trabajador</small>
+      <svg viewBox="0 0 200 70" fill="none" stroke="#5a43c4" stroke-width="3.5" stroke-linecap="round"><path d="M10 48C28 8 38 10 34 40S48 58 60 30s18-14 12 12 14 14 24-6 14 0 10 14 22 8 34-10 18 2 12 10 24-2 44-10"></path></svg>
+    </div>
+  </div>
+)}
+{art === 'web' && shot && (
+  <div class="pic"><div class="web fl"><img src={shot.src} width={shot.width} height={shot.height} alt={shot.alt} loading={load} /></div></div>
+)}
+{art === 'captura' && shot && (
+  <img class="shot" src={shot.src} width={shot.width} height={shot.height} alt={shot.alt} loading={load} />
+)}
+{art === 'checklist' && (
+  <ul class="chk t-art" aria-label={`Ejemplo de lista de ${title}`}>
+    {items.map((i) => <li><svg viewBox="0 0 24 24" fill="none" stroke="#1f7a4d" stroke-width="3" aria-hidden="true"><path d="M4 13l5 5L20 6"></path></svg>{i}</li>)}
+  </ul>
+)}
+{art === 'presupuesto' && (
+  <div class="bud t-art" role="img" aria-label="Ejemplo de reparto del mes: lo necesario, tus gustos y ahorro">
+    <div>Lo necesario<i style="--w:100%"></i></div>
+    <div>Tus gustos<i style="--w:60%;background:#5d7fb8"></i></div>
+    <div>Ahorro<i style="--w:40%;background:#fff"></i></div>
+  </div>
+)}

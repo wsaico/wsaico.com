@@ -1,44 +1,31 @@
 import { z } from 'zod';
 
 export const PROJECT_TYPES = [
-  'Sistema Web a Medida',
-  'Sistema SSOMA / Inspecciones (Ley SST Perú)',
-  'Aplicación Móvil (Android / iOS)',
-  'Automatización de Procesos',
-  'Sitio Web o Tienda Online',
-  'SEO Técnico, SEM y Rendimiento',
+  { id: 'sistemas-web-a-medida', label: 'Un sistema a medida' },
+  { id: 'aplicaciones-moviles', label: 'Una app' },
+  { id: 'sitios-web-y-tiendas', label: 'Una página web o tienda' },
+  { id: 'sistemas-ssoma-e-inspecciones-campo', label: 'Algo para seguridad en el trabajo' },
+  { id: 'automatizacion-de-procesos', label: 'Automatizar una tarea' },
+  { id: 'seo-sem-y-rendimiento-web', label: 'Aparecer en Google' },
+  { id: 'soporte-y-mantenimiento', label: 'Arreglar o mejorar algo que ya tengo' },
+  { id: 'no-se', label: 'Todavía no lo sé' },
 ] as const;
 
-export const TIMELINE_OPTIONS = [
-  'Urgente (2 a 4 semanas)',
-  'Mediano plazo (1 a 2 meses)',
-  'Planificado (3 meses a más)',
-  'Aún estoy evaluando tiempos',
-] as const;
-
-export const BUDGET_RANGES = [
-  'Necesito orientación según el alcance',
-  'S/ 2,500 – S/ 5,000',
-  'S/ 5,000 – S/ 12,000',
-  'Más de S/ 12,000',
-] as const;
+export const TIMELINES = ['Lo antes posible', 'En uno o dos meses', 'Sin apuro', 'Solo estoy averiguando'] as const;
 
 export const quoteFormSchema = z.object({
-  projectType: z.string().min(2, 'Selecciona un tipo de proyecto'),
-  features: z.array(z.string()).default([]),
-  problemSummary: z
-    .string()
-    .trim()
-    .min(10, 'Cuéntanos brevemente qué necesitas resolver (mínimo 10 caracteres)')
-    .max(2000),
-  timeline: z.string().min(2, 'Selecciona un plazo estimado'),
-  budgetRange: z.string().optional().default('Necesito orientación según el alcance'),
-  fullName: z.string().trim().min(2, 'Ingresa tu nombre completo').max(120),
+  projectType: z.string().trim().min(2, 'Elige qué necesitas.').max(80),
+  problemSummary: z.string().trim().min(10, 'Cuéntame un poco más, con una o dos frases basta.').max(3000),
+  timeline: z.string().trim().max(60).optional().default('No indicado'),
+  fullName: z.string().trim().min(2, 'Escribe tu nombre.').max(120),
   company: z.string().trim().max(120).optional().default(''),
-  whatsapp: z.string().trim().min(6, 'Ingresa un número de WhatsApp válido').max(30),
-  email: z.string().trim().email('Ingresa un correo electrónico válido'),
-  turnstileToken: z.string().optional().default(''),
-  sourceUrl: z.string().optional().default(''),
+  whatsapp: z.string().trim().regex(/^[+\d][\d\s()-]{6,24}$/, 'Revisa tu número de celular.'),
+  email: z.union([z.literal(''), z.string().trim().email('Revisa tu correo.').max(160)]).optional().default(''),
+  consent: z.literal(true, { errorMap: () => ({ message: 'Necesito tu permiso para usar estos datos y responderte.' }) }),
+  turnstileToken: z.string().max(4000).optional().default(''),
+  sourceUrl: z.string().max(300).optional().default(''),
+  /** Campo trampa: las personas no lo ven, los robots lo llenan. */
+  web: z.string().max(200).optional().default(''),
 });
 
 export type QuoteFormInput = z.infer<typeof quoteFormSchema>;

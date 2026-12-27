@@ -1,110 +1,143 @@
 import { SITE_CONFIG } from '@/config/site';
+import { absolute } from './seo';
 
-export function buildOrganizationSchema() {
+const ID = {
+  person: absolute('/#wilber'),
+  business: absolute('/#negocio'),
+  site: absolute('/#web'),
+};
+
+export function personSchema() {
   return {
-    '@context': 'https://schema.org',
-    '@type': ['Organization', 'ProfessionalService'],
-    '@id': `${SITE_CONFIG.domain}/#organization`,
-    name: `${SITE_CONFIG.name} — ${SITE_CONFIG.tagline}`,
-    alternateName: 'WSAICO',
-    url: SITE_CONFIG.domain,
-    logo: `${SITE_CONFIG.domain}/favicon.svg`,
-    email: SITE_CONFIG.contact.email,
+    '@type': 'Person',
+    '@id': ID.person,
+    name: SITE_CONFIG.author.fullName,
+    alternateName: [SITE_CONFIG.author.name, SITE_CONFIG.name],
+    givenName: 'Wilber',
+    familyName: 'Saico Suni',
+    url: absolute('/sobre-mi'),
+    image: absolute('/brand/wilber-saico-suni.jpg'),
+    jobTitle: SITE_CONFIG.author.role,
+    description:
+      'Desarrollador de sistemas web y apps en Junín, Perú. Creador de Gestor360, Kumalio, SSOMA Digital 360 y todoritmos.com.',
+    email: `mailto:${SITE_CONFIG.contact.email}`,
     telephone: SITE_CONFIG.contact.phone,
-    founder: {
-      '@type': 'Person',
-      name: SITE_CONFIG.author.name,
-      jobTitle: SITE_CONFIG.author.role,
-    },
-    address: {
-      '@type': 'PostalAddress',
-      addressLocality: 'Huancayo',
-      addressRegion: 'Junín',
-      addressCountry: 'PE',
-    },
-    areaServed: [
-      { '@type': 'Country', name: 'Perú' },
-      { '@type': 'AdministrativeArea', name: 'Junín' },
-      { '@type': 'City', name: 'Huancayo' },
-      { '@type': 'City', name: 'Jauja' },
-      { '@type': 'City', name: 'Lima' },
+    address: { '@type': 'PostalAddress', addressRegion: 'Junín', addressCountry: 'PE' },
+    knowsLanguage: 'es',
+    knowsAbout: ['Sistemas web a medida', 'Aplicaciones móviles', 'Control de asistencia', 'Seguridad y salud en el trabajo', 'SEO'],
+    sameAs: [SITE_CONFIG.social.linkedin, SITE_CONFIG.social.github],
+  };
+}
+
+export function siteGraph() {
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      personSchema(),
+      {
+        '@type': 'ProfessionalService',
+        '@id': ID.business,
+        name: SITE_CONFIG.name,
+        alternateName: [`wsaico, de ${SITE_CONFIG.author.fullName}`, SITE_CONFIG.author.name],
+        description: 'Sistemas web, apps móviles y sitios web hechos a medida en Perú.',
+        url: absolute('/'),
+        logo: absolute('/icon-512.png'),
+        image: absolute('/og/inicio.jpg'),
+        email: SITE_CONFIG.contact.email,
+        telephone: SITE_CONFIG.contact.phone,
+        founder: { '@id': ID.person },
+        address: { '@type': 'PostalAddress', addressRegion: 'Junín', addressCountry: 'PE' },
+        areaServed: [
+          { '@type': 'Country', name: 'Perú' },
+          { '@type': 'City', name: 'Huancayo' },
+          { '@type': 'City', name: 'Jauja' },
+        ],
+      },
+      {
+        '@type': 'WebSite',
+        '@id': ID.site,
+        url: absolute('/'),
+        name: SITE_CONFIG.author.name,
+        alternateName: [SITE_CONFIG.author.fullName, SITE_CONFIG.name, 'wsaico.com'],
+        inLanguage: SITE_CONFIG.lang,
+        publisher: { '@id': ID.person },
+      },
     ],
-    sameAs: [SITE_CONFIG.social.github, SITE_CONFIG.social.linkedin],
-    priceRange: '$$',
   };
 }
 
-export function buildWebSiteSchema() {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'WebSite',
-    '@id': `${SITE_CONFIG.domain}/#website`,
-    url: SITE_CONFIG.domain,
-    name: `${SITE_CONFIG.name} — ${SITE_CONFIG.tagline}`,
-    inLanguage: 'es-PE',
-    publisher: {
-      '@id': `${SITE_CONFIG.domain}/#organization`,
-    },
-  };
-}
+export const profilePage = () => ({
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  url: absolute('/sobre-mi'),
+  inLanguage: SITE_CONFIG.lang,
+  isPartOf: { '@id': ID.site },
+  mainEntity: personSchema(),
+});
 
-export interface BreadcrumbItem {
-  name: string;
-  url: string;
-}
-
-export function buildBreadcrumbSchema(items: BreadcrumbItem[]) {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: items.map((item, idx) => ({
-      '@type': 'ListItem',
-      position: idx + 1,
-      name: item.name,
-      item: item.url.startsWith('http') ? item.url : `${SITE_CONFIG.domain}${item.url}`,
-    })),
-  };
-}
+export const breadcrumb = (items: [name: string, path: string][]) => ({
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [['Inicio', '/'] as [string, string], ...items].map(([name, path], i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name,
+    item: absolute(path),
+  })),
+});
 
 export interface FaqItem {
   question: string;
   answer: string;
 }
 
-export function buildFaqSchema(items: FaqItem[]) {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: items.map((item) => ({
-      '@type': 'Question',
-      name: item.question,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: item.answer,
-      },
-    })),
-  };
-}
+export const faqSchema = (items: FaqItem[]) => ({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: items.map((i) => ({
+    '@type': 'Question',
+    name: i.question,
+    acceptedAnswer: { '@type': 'Answer', text: i.answer },
+  })),
+});
 
-export function buildServiceSchema(params: {
-  name: string;
-  description: string;
-  url: string;
-  serviceType: string;
-}) {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'Service',
-    name: params.name,
-    description: params.description,
-    serviceType: params.serviceType,
-    url: params.url,
-    provider: {
-      '@id': `${SITE_CONFIG.domain}/#organization`,
-    },
-    areaServed: {
-      '@type': 'Country',
-      name: 'Perú',
-    },
-  };
-}
+export const serviceSchema = (p: { name: string; description: string; path: string }) => ({
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: p.name,
+  description: p.description,
+  url: absolute(p.path),
+  provider: { '@id': ID.business },
+  areaServed: { '@type': 'Country', name: 'Perú' },
+});
+
+export const projectSchema = (p: { name: string; description: string; path: string; og: string; url?: string; web: boolean }) => ({
+  '@context': 'https://schema.org',
+  '@type': p.web ? 'WebSite' : 'SoftwareApplication',
+  name: p.name,
+  description: p.description,
+  url: p.url ?? absolute(p.path),
+  image: absolute(`/og/${p.og}.jpg`),
+  creator: { '@id': ID.person },
+  ...(p.web ? {} : { applicationCategory: 'BusinessApplication', operatingSystem: 'Web, Android' }),
+});
+
+export const listSchema = (items: [name: string, path: string][]) => ({
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  itemListElement: items.map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, url: absolute(path) })),
+});
+
+export const articleSchema = (p: { title: string; description: string; path: string; og: string; published: Date; modified: Date }) => ({
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: p.title,
+  description: p.description,
+  image: absolute(`/og/${p.og}.jpg`),
+  inLanguage: SITE_CONFIG.lang,
+  datePublished: p.published.toISOString(),
+  dateModified: p.modified.toISOString(),
+  author: { '@type': 'Person', '@id': ID.person, name: SITE_CONFIG.author.fullName, url: absolute('/sobre-mi') },
+  publisher: { '@id': ID.person },
+  mainEntityOfPage: absolute(p.path),
+});

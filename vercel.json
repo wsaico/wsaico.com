@@ -12,6 +12,15 @@
       ]
     },
     {
+      "source": "/(fonts|img|brand)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800, stale-while-revalidate=2592000"
+        }
+      ]
+    },
+    {
       "source": "/(.*)",
       "headers": [
         {
@@ -32,5 +41,18 @@
         }
       ]
     }
-  ]
+  ],
+  "redirects": [
+    {
+      "source": "/proyectos/dashboard-operativo-gerencial",
+      "destination": "/proyectos",
+      "permanent": true
+    },
+    {
+      "source": "/og/:slug(.*).png",
+      "destination": "/og/:slug.jpg",
+      "permanent": true
+    }
+  ],
+  "trailingSlash": false
 }

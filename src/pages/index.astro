@@ -1,54 +1,148 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import Hero2027 from '@/components/sections/Hero2027.astro';
-import TrustStrip from '@/components/sections/TrustStrip.astro';
-import RealMetrics from '@/components/sections/RealMetrics.astro';
-import BentoServices from '@/components/sections/BentoServices.astro';
-import FeaturedProjects from '@/components/sections/FeaturedProjects.astro';
-import ProcessTimeline from '@/components/sections/ProcessTimeline.astro';
-import RecentBlog from '@/components/sections/RecentBlog.astro';
-import FaqSection from '@/components/sections/FaqSection.astro';
-import FinalCta from '@/components/sections/FinalCta.astro';
-import { buildFaqSchema, type FaqItem } from '@/lib/schema';
+import Art from '@/components/Art.astro';
+import Tile from '@/components/Tile.astro';
+import ServiceRows from '@/components/ServiceRows.astro';
+import { wa } from '@/config/site';
+import { listSchema } from '@/lib/schema';
 
-const homeFaqs: FaqItem[] = [
-  {
-    question: '¿Cómo es el proceso para iniciar un proyecto a medida?',
-    answer:
-      'Iniciamos con una reunión breve para entender tu operación, definimos una propuesta con alcance cerrado por escrito, validamos un prototipo visual y desarrollamos con entregas funcionales cada semana.',
-  },
-  {
-    question: '¿Puedo probar Gestor 360° o Inspector 360° antes de cotizar un sistema similar?',
-    answer:
-      'Sí. Ambos sistemas tienen acceso público en vivo para que explores su velocidad, flujo operativo e interfaces.',
-  },
-  {
-    question: '¿Cómo se manejan los pagos y la propiedad del código fuente?',
-    answer:
-      'Cada proyecto se divide por hitos ligados a entregables visibles. Al concluir, el repositorio y la base de datos quedan bajo propiedad de tu empresa, sin licencias mensuales por usuario.',
-  },
-  {
-    question: '¿Qué tecnologías utilizas para asegurar rendimiento y escalabilidad?',
-    answer:
-      'Desarrollo con código limpio usando Next.js, Astro 5, React Native / Expo, TypeScript estricto, Supabase (PostgreSQL) y despliegue en Vercel o Cloudflare.',
-  },
-];
-
-const faqSchema = buildFaqSchema(homeFaqs);
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const big = projects.filter((p) => p.data.featured);
+const rest = projects.filter((p) => !p.data.featured);
+const frase = 'Trabajo en operaciones y programo los sistemas que a mí me hacían falta. Hoy también los hago para otras empresas.';
+const giran = ['p-rol', 'p-emp', 'p-vac', 'p-kum', 'p-racha', 'p-todo', null, 'p-t4t'];
 ---
 
 <BaseLayout
-  title="WSAICO — Desarrollo de Sistemas Web, Apps Móviles y Soluciones Digitales"
-  description="Más de 10 años desarrollando sistemas web a medida, aplicaciones móviles, automatización de procesos y SEO técnico con código limpio y tecnología actual."
-  schemas={[faqSchema]}
+  title="Wilber Saico Suni | Sistemas web y apps en Perú"
+  description="Soy Wilber Saico Suni, desarrollador en Junín, Perú. Creo sistemas web, apps y páginas a medida. Mira Gestor360, Kumalio y otros que ya están funcionando."
+  og="inicio"
+  ogAlt="Wilber Saico, sistemas web y apps en Perú"
+  preloadImage="/brand/wilber-saico-suni.webp"
+  schemas={[listSchema(projects.map((p) => [p.data.title, `/proyectos/${p.id}`]))]}
 >
-  <Hero2027 />
-  <TrustStrip />
-  <RealMetrics />
-  <BentoServices />
-  <FeaturedProjects />
-  <ProcessTimeline />
-  <RecentBlog />
-  <FaqSection items={homeFaqs} />
-  <FinalCta />
+  <div class="hero">
+    <h1 class="name"><span class="ln"><span>Wilber</span></span> <span class="ln"><span>Saico</span></span><span class="sr">, desarrollador de sistemas web y apps en Perú</span></h1>
+    <div class="scene" id="scene">
+      <div class="world">
+        <div class="tilt" aria-hidden="true"><div class="ring" id="ring">
+          {giran.map((n, i) => (
+            <div class="pn" style={`--i:${i}`}>
+              {[0, 1].map(() => n
+                ? <img src={`/img/${n}.webp`} width="420" height="600" alt="" draggable="false" />
+                : <div class="mini"><b>SSOMA Digital 360</b><span>Inspecciones<i></i></span><span>Charlas<i></i></span><span>Exámenes<i></i></span></div>)}
+            </div>
+          ))}
+        </div></div>
+        <img class="me" src="/brand/wilber-saico-suni.webp" width="768" height="1024" alt="Wilber Saico Suni, con lentes, camisa negra y los brazos cruzados" fetchpriority="high" />
+      </div>
+    </div>
+    <p class="hint" aria-hidden="true">Gíralas con el dedo</p>
+    <div class="cta"><a class="btn" href="#sistemas">Mira lo que hice</a></div>
+  </div>
+
+  <section class="say" aria-label="Qué hago">
+    <p>{frase.split(' ').map((w, i) => <Fragment><span style={`--n:${i}`}>{w}</span>{' '}</Fragment>)}</p>
+    <div class="row"><a class="lnk" href="/sobre-mi">Conóceme un poco más</a></div>
+  </section>
+
+  <div class="h" id="sistemas"><h2>Míralos funcionar</h2><p>Los pensé, los diseñé y los programé yo. Si uno se parece a lo que necesitas, te lo muestro en vivo.</p></div>
+  <div class="stack">
+    {big.map((p, i) => (
+      <article class="sys" style={`--i:${i}`}>
+        <div class="card" style={`--bg:${p.data.bg};--fg:${p.data.fg};--bf:${p.data.art === 'ssoma' ? '#1d1a2b' : '#fff'};--dot:${p.data.dot}`}>
+          <div class="txt">
+            <span class="st"><i></i>{p.data.status}</span>
+            <h3><a href={`/proyectos/${p.id}`}>{p.data.title}</a></h3>
+            <p>{p.data.line}</p>
+            <div class="row">
+              {p.data.cta && p.data.ctaMessage
+                ? <a class="btn" href={wa(p.data.ctaMessage)}>{p.data.cta}</a>
+                : p.data.url && <a class="btn" href={p.data.url}>{p.data.urlLabel}</a>}
+              <a class="lnk" href={`/proyectos/${p.id}`} aria-label={`Ver más de ${p.data.title}`}>Ver más</a>
+            </div>
+          </div>
+          <Art project={p} />
+        </div>
+      </article>
+    ))}
+  </div>
+
+  <section class="more"><h2>También hice estos</h2><ul class="tiles">{rest.map((p) => <Tile project={p} />)}</ul></section>
+
+  <section class="svc"><h2>¿En qué te ayudo?</h2><ServiceRows /></section>
+
+  <section class="how">
+    <h2>Así trabajamos</h2>
+    <ol>
+      <li><h3>Me cuentas qué te quita tiempo</h3><p>Por WhatsApp o en una llamada corta. Si tienes el Excel o una foto del cuaderno, mejor.</p></li>
+      <li><h3>Te muestro cómo quedaría</h3><p>Ves las pantallas antes de que programe, y recibes el precio por escrito.</p></li>
+      <li><h3>Lo vas probando mientras lo hago</h3><p>Te paso un enlace con los avances. Pagas por partes, según lo que ya funciona.</p></li>
+      <li><h3>Queda a tu nombre</h3><p>Te entrego el código y los accesos, le enseño a tu equipo y sigo cerca por si algo falla.</p></li>
+    </ol>
+  </section>
 </BaseLayout>
+
+<script>
+  const ring = document.getElementById('ring');
+  const scene = document.getElementById('scene');
+  const hero = document.querySelector<HTMLElement>('.hero');
+  const spin = ring?.getAnimations?.()[0];
+  const T = 46000;
+
+  // arrastrar y desplazar la página cambian la velocidad del giro
+  if (spin && scene && hero) {
+    let v = 1;
+    let from: number | null = null;
+    let y = window.scrollY;
+    let on = true;
+    const clamp = (n: number, m: number) => Math.max(-m, Math.min(m, n));
+    spin.currentTime = T * 50;
+
+    scene.addEventListener('pointerdown', (e) => {
+      from = e.clientX;
+      scene.setPointerCapture(e.pointerId);
+    });
+    scene.addEventListener('pointermove', (e) => {
+      if (from === null) return;
+      const dx = e.clientX - from;
+      from = e.clientX;
+      spin.currentTime = Number(spin.currentTime) - (dx * T) / (window.innerWidth < 760 ? 700 : 1700);
+      v = clamp(-dx * 1.4, 14);
+    });
+    const end = () => (from = null);
+    scene.addEventListener('pointerup', end);
+    scene.addEventListener('pointercancel', end);
+    window.addEventListener('scroll', () => {
+      v = clamp(v + (window.scrollY - y) * 0.09, 16);
+      y = window.scrollY;
+    }, { passive: true });
+
+    const tick = () => {
+      if (!on) return;
+      v += ((v < 0 ? -1 : 1) - v) * 0.035;
+      spin.playbackRate = v;
+      if (Number(spin.currentTime) < T * 5) spin.currentTime = Number(spin.currentTime) + T * 45;
+      requestAnimationFrame(tick);
+    };
+    new IntersectionObserver(([e]) => {
+      on = e.isIntersecting;
+      if (on) {
+        spin.play();
+        requestAnimationFrame(tick);
+      } else spin.pause();
+    }).observe(hero);
+  }
+
+  // en computadora, el aro sigue al cursor
+  const tilt = document.querySelector<HTMLElement>('.tilt');
+  if (tilt && hero && matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
+    tilt.style.transition = 'transform .5s cubic-bezier(.16,1,.3,1)';
+    hero.addEventListener('pointermove', (e) => {
+      const x = e.clientX / window.innerWidth - 0.5;
+      const y = e.clientY / window.innerHeight - 0.5;
+      tilt.style.transform = `rotateX(${-7 - y * 9}deg) rotateZ(${-3 + x * 5}deg)`;
+    });
+  }
+</script>

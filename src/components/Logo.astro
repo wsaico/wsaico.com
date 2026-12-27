@@ -1,0 +1,23 @@
+---
+import { LETTERS, WORD_WIDTH } from '@/config/brand';
+interface Props {
+  /** Repite la marca como adorno (sin nombre accesible). */
+  decorativo?: boolean;
+}
+const { decorativo = false } = Astro.props;
+---
+
+<span class="logo" role={decorativo ? undefined : 'img'} aria-label={decorativo ? undefined : 'wsaico'} aria-hidden={decorativo ? 'true' : undefined}>
+  <svg viewBox={`0 0 ${WORD_WIDTH} 100`} width={WORD_WIDTH} height="100" focusable="false">
+    {
+      LETTERS.map((l, i) => (
+        <g transform={`translate(${l.x} 0)`}>
+          <g class="lt" style={`--q:${i}`}>
+            <path fill="var(--m1)" fill-rule="evenodd" d={l.d} />
+          </g>
+          {l.dot && <circle class="pt" style={`--q:${i}`} cx={l.dot.cx} cy={l.dot.cy} r={l.dot.r} fill="var(--m2)" />}
+        </g>
+      ))
+    }
+  </svg>
+</span>
