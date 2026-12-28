@@ -9,46 +9,46 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
 ---
 
 <BaseLayout
-  title="Pide un precio para tu sistema, app o web | wsaico"
-  description="Cuéntame qué necesitas y te respondo con un precio por escrito. Son cinco preguntas y las lee Wilber Saico, sin intermediarios."
+  title="Pide tu cotización: sistemas, apps y webs | wsaico"
+  description="Pide una cotización a Wilber Saico para un sistema web, una aplicación o una página web en Perú. Llena el formulario o escribe por WhatsApp."
   og="cotizar"
-  schemas={[breadcrumb([['Pedir un precio', '/cotizar']])]}
-  cierre={{ titulo: '¿Más fácil por WhatsApp?', texto: 'También sirve un audio contándome lo que pasa.' }}
+  schemas={[breadcrumb([['Pedir cotización', '/cotizar']])]}
+  cierre={{ titulo: 'También por WhatsApp', texto: 'Si prefieres, escríbeme directamente.' }}
 >
-  <PageHead title="Cuéntame qué necesitas" medio lead="Con esto te respondo con un precio por escrito. No tienes que usar palabras técnicas." />
+  <PageHead title="Pide tu cotización" medio lead="Llena el formulario y te respondo por WhatsApp o por correo." />
 
   <form class="form" id="form" novalidate data-wa={SITE_CONFIG.contact.phone.replace('+', '')}>
     <fieldset>
-      <legend>¿Qué estás buscando?</legend>
+      <legend>¿Qué necesitas?</legend>
       <div class="chips">
         {PROJECT_TYPES.map((t) => <label><input class="sr" type="radio" name="projectType" value={t.label} data-id={t.id} /><span>{t.label}</span></label>)}
       </div>
     </fieldset>
     <div>
-      <label class="et" for="problemSummary">¿Qué pasa hoy y qué te gustaría?</label>
-      <textarea id="problemSummary" name="problemSummary" maxlength="3000" placeholder="Por ejemplo: apunto las ventas en un cuaderno y cada domingo las paso a Excel."></textarea>
+      <label class="et" for="problemSummary">Cuéntame los detalles</label>
+      <textarea id="problemSummary" name="problemSummary" maxlength="3000" placeholder="Ejemplo: necesito un sistema para controlar las ventas y el stock de mi tienda."></textarea>
     </div>
     <fieldset>
-      <legend>¿Para cuándo?</legend>
+      <legend>¿Para cuándo lo necesitas?</legend>
       <div class="chips">{TIMELINES.map((t) => <label><input class="sr" type="radio" name="timeline" value={t} /><span>{t}</span></label>)}</div>
     </fieldset>
     <fieldset>
-      <legend>¿A quién le respondo?</legend>
+      <legend>Tus datos</legend>
       <div class="dos">
-        <label class="cam">Tu nombre<input id="fullName" name="fullName" autocomplete="name" maxlength="120" /></label>
-        <label class="cam">Tu negocio, si tienes<input id="company" name="company" autocomplete="organization" maxlength="120" /></label>
-        <label class="cam">Tu WhatsApp<input id="whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" maxlength="25" /></label>
-        <label class="cam">Tu correo, si prefieres<input id="email" name="email" type="email" autocomplete="email" maxlength="160" /></label>
+        <label class="cam">Nombre<input id="fullName" name="fullName" autocomplete="name" maxlength="120" /></label>
+        <label class="cam">Empresa o negocio (opcional)<input id="company" name="company" autocomplete="organization" maxlength="120" /></label>
+        <label class="cam">WhatsApp<input id="whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" maxlength="25" /></label>
+        <label class="cam">Correo (opcional)<input id="email" name="email" type="email" autocomplete="email" maxlength="160" /></label>
       </div>
     </fieldset>
     <label class="trampa" aria-hidden="true">No llenes esto<input name="web" tabindex="-1" autocomplete="off" /></label>
-    <label class="ok-l"><input type="checkbox" id="consent" name="consent" /><span>Acepto que uses estos datos para responderme, como explica la <a href="/politica-privacidad">política de privacidad</a>.</span></label>
+    <label class="ok-l"><input type="checkbox" id="consent" name="consent" /><span>Acepto que uses mis datos para responder mi consulta, según la <a href="/politica-privacidad">política de privacidad</a>.</span></label>
     {siteKey && <div class="cf-turnstile" data-sitekey={siteKey} data-theme="light"></div>}
     <div class="aviso" id="aviso" role="alert" hidden>
       <p id="aviso-t"></p>
-      <a class="btn" id="aviso-wa" href={SITE_CONFIG.contact.whatsappUrl}><Wa />Enviarlo por WhatsApp</a>
+      <a class="btn" id="aviso-wa" href={SITE_CONFIG.contact.whatsappUrl}><Wa />Enviar por WhatsApp</a>
     </div>
-    <div class="row"><button class="btn g" type="submit" id="enviar">Enviar</button><a class="lnk" id="por-wa" href={SITE_CONFIG.contact.whatsappUrl}>Prefiero enviarlo por WhatsApp</a></div>
+    <div class="row"><button class="btn g" type="submit" id="enviar">Enviar</button><a class="lnk" id="por-wa" href={SITE_CONFIG.contact.whatsappUrl}>Enviar por WhatsApp</a></div>
     <noscript><p>Para enviar el formulario hace falta JavaScript. También puedes escribirme por WhatsApp al {SITE_CONFIG.contact.phoneDisplay}.</p></noscript>
   </form>
 
@@ -82,7 +82,7 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
     const d = leer();
     const partes = [
       d.fullName ? `Hola Wilber, soy ${d.fullName}${d.company ? ` de ${d.company}` : ''}.` : 'Hola Wilber.',
-      d.projectType && `Busco: ${d.projectType}.`, d.problemSummary, d.timeline !== 'No indicado' && `Para cuándo: ${d.timeline}.`,
+      d.projectType && `Necesito: ${d.projectType}.`, d.problemSummary, d.timeline !== 'No indicado' && `Para cuándo: ${d.timeline}.`,
     ].filter(Boolean);
     const href = `https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(partes.join('\n'))}`;
     links.forEach((a) => (a.href = href));
@@ -99,12 +99,12 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
   };
 
   const revisar = (d: ReturnType<typeof leer>): [string, string] | null => {
-    if (!d.projectType) return ['projectType', 'Elige qué estás buscando. Si no lo tienes claro, marca «Todavía no lo sé».'];
-    if (d.problemSummary.length < 10) return ['problemSummary', 'Cuéntame un poco más, con una o dos frases basta.'];
-    if (d.fullName.length < 2) return ['fullName', 'Me falta tu nombre.'];
+    if (!d.projectType) return ['projectType', 'Elige qué necesitas.'];
+    if (d.problemSummary.length < 10) return ['problemSummary', 'Escribe los detalles de lo que necesitas.'];
+    if (d.fullName.length < 2) return ['fullName', 'Escribe tu nombre.'];
     if (!/^[+\d][\d\s()-]{6,24}$/.test(d.whatsapp)) return ['whatsapp', 'Revisa tu número de WhatsApp.'];
     if (d.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) return ['email', 'Revisa tu correo.'];
-    if (!d.consent) return ['consent', 'Marca la casilla para que pueda usar tus datos y responderte.'];
+    if (!d.consent) return ['consent', 'Marca la casilla para aceptar el uso de tus datos.'];
     return null;
   };
 
@@ -130,10 +130,10 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
         location.href = '/gracias';
         return;
       }
-      if (r.status === 400) avisar(Object.values<string[]>(j.errors ?? {})[0]?.[0] ?? j.message ?? 'Falta corregir algo.');
-      else avisar(`${j.message ?? 'Tu mensaje no salió por aquí.'} Lo que escribiste no se pierde: envíamelo por WhatsApp con un toque.`, true);
+      if (r.status === 400) avisar(Object.values<string[]>(j.errors ?? {})[0]?.[0] ?? j.message ?? 'Revisa los datos del formulario.');
+      else avisar(`${j.message ?? 'No se pudo enviar el mensaje.'} Puedes enviarlo por WhatsApp con este botón.`, true);
     } catch {
-      avisar('Parece que no hay conexión. Lo que escribiste no se pierde: envíamelo por WhatsApp con un toque.', true);
+      avisar('No se pudo enviar el mensaje. Puedes enviarlo por WhatsApp con este botón.', true);
     }
     enviar.disabled = false;
     enviar.textContent = 'Enviar';

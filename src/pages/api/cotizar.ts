@@ -59,7 +59,7 @@ async function notify(data: QuoteFormInput): Promise<boolean> {
     from,
     to: [SITE_CONFIG.contact.email],
     ...(data.email ? { replyTo: data.email } : {}),
-    subject: oneLine(`${data.fullName} te escribió: ${data.projectType}`),
+    subject: oneLine(`Nueva consulta de ${data.fullName}: ${data.projectType}`),
     html: `<h2>${esc(data.fullName)}${data.company ? ` (${esc(data.company)})` : ''}</h2>
 <p><b>Necesita:</b> ${esc(data.projectType)}<br><b>Para cuándo:</b> ${esc(data.timeline)}</p>
 <p style="white-space:pre-wrap">${esc(data.problemSummary)}</p>
@@ -75,10 +75,10 @@ async function notify(data: QuoteFormInput): Promise<boolean> {
       from,
       to: [data.email],
       replyTo: SITE_CONFIG.contact.email,
-      subject: 'Ya me llegó tu mensaje',
+      subject: 'Recibí tu mensaje',
       html: `<p>Hola, ${esc(data.fullName)}:</p>
-<p>Ya me llegó lo que me contaste. Lo leo y te respondo por aquí o por WhatsApp.</p>
-<p>Si quieres adelantarme algo, contesta este correo o escríbeme al ${SITE_CONFIG.contact.phoneDisplay}.</p>
+<p>Recibí tu mensaje. Te voy a responder por este correo o por WhatsApp.</p>
+<p>Si quieres agregar algo, responde este correo o escríbeme por WhatsApp al ${SITE_CONFIG.contact.phoneDisplay}.</p>
 <p>Wilber Saico<br><a href="${SITE_CONFIG.domain}">wsaico.com</a></p>`,
     });
     if (copy.error) console.error('No salió la confirmación:', copy.error.message);
@@ -91,12 +91,12 @@ export const POST: APIRoute = async ({ request }) => {
   try {
     body = await request.json();
   } catch {
-    return json(400, { ok: false, message: 'No pude leer el formulario.' });
+    return json(400, { ok: false, message: 'No se pudo leer el formulario.' });
   }
 
   const parsed = quoteFormSchema.safeParse(body);
   if (!parsed.success) {
-    return json(400, { ok: false, message: 'Falta corregir algo.', errors: parsed.error.flatten().fieldErrors });
+    return json(400, { ok: false, message: 'Revisa los datos del formulario.', errors: parsed.error.flatten().fieldErrors });
   }
   const data = parsed.data;
   if (data.web) return json(200, { ok: true });
@@ -115,5 +115,5 @@ export const POST: APIRoute = async ({ request }) => {
   } catch (e) {
     console.error('Error en /api/cotizar:', e);
   }
-  return json(502, { ok: false, message: 'Tu mensaje no salió por aquí.' });
+  return json(502, { ok: false, message: 'No se pudo enviar el mensaje.' });
 };

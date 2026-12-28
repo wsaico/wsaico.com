@@ -17,7 +17,7 @@ const { Content } = await render(service);
 const path = `/servicios/${service.id}`;
 const all = await getCollection('projects');
 const related = d.projects.map((id) => all.find((p) => p.id === id)).filter((p) => p !== undefined);
-const ask = `Hola Wilber, quiero preguntarte por: ${d.title.toLowerCase()}.`;
+const ask = `Hola Wilber, quiero información sobre este servicio: ${d.title}.`;
 ---
 
 <BaseLayout
@@ -25,17 +25,17 @@ const ask = `Hola Wilber, quiero preguntarte por: ${d.title.toLowerCase()}.`;
   description={d.seoDescription}
   og={`servicios/${service.id}`}
   schemas={[breadcrumb([['Servicios', '/servicios'], [d.title, path]]), serviceSchema({ name: d.title, description: d.seoDescription, path }), faqSchema(d.faqs)]}
-  cierre={{ titulo: '¿Lo conversamos?', texto: 'Cuéntame tu caso por WhatsApp. Te respondo yo.', mensaje: ask }}
+  cierre={{ titulo: 'Cuéntame qué necesitas', texto: 'Escríbeme por WhatsApp y conversamos sobre tu proyecto.', mensaje: ask }}
 >
   <PageHead title={d.title} medio lead={d.line} volver={{ href: '/servicios', label: 'Servicios' }}>
-    <div class="row"><a class="btn" href={wa(ask)}>Pregúntame por esto</a><a class="lnk" href={`/cotizar?servicio=${service.id}`}>Pedir un precio</a></div>
+    <div class="row"><a class="btn" href={wa(ask)}>Consultar por WhatsApp</a><a class="lnk" href={`/cotizar?servicio=${service.id}`}>Pedir cotización</a></div>
   </PageHead>
 
-  <section class="sec par"><h2>Te sirve si…</h2><ul class="simple">{d.fits.map((f) => <li>{f}</li>)}</ul></section>
-  <section class="sec par"><h2>Cómo lo hago</h2><div class="cuerpo prosa"><Content /></div></section>
-  <section class="sec par"><h2>Lo que recibes</h2><div><ul class="simple">{d.gets.map((g) => <li>{g}</li>)}</ul><p class="stackl">{d.stack}</p></div></section>
-  <section class="sec par"><h2>Preguntas</h2><Faq items={d.faqs} /></section>
+  <section class="sec par"><h2>Cuándo te sirve</h2><ul class="simple">{d.fits.map((f) => <li>{f}</li>)}</ul></section>
+  <section class="sec par"><h2>En qué consiste</h2><div class="cuerpo prosa"><Content /></div></section>
+  <section class="sec par"><h2>Qué puede incluir</h2><div><ul class="simple">{d.gets.map((g) => <li>{g}</li>)}</ul><p class="stackl">{d.stack}</p></div></section>
+  <section class="sec par"><h2>Preguntas frecuentes</h2><Faq items={d.faqs} /></section>
   {related.length > 0 && (
-    <section class="more"><h2>Míralo en uso</h2><ul class="tiles">{related.map((p) => <Tile project={p} />)}</ul></section>
+    <section class="more"><h2>Proyectos relacionados</h2><ul class="tiles">{related.map((p) => <Tile project={p} />)}</ul></section>
   )}
 </BaseLayout>

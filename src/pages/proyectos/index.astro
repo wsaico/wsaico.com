@@ -9,11 +9,11 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
 
 <BaseLayout
   title="Proyectos de Wilber Saico Suni | wsaico"
-  description="Sistemas, apps y webs que ya funcionan: Gestor360, Kumalio, SSOMA Digital 360, Emperador Travel, todoritmos.com y más, hechos por Wilber Saico Suni."
+  description="Proyectos de Wilber Saico Suni: Gestor360, Kumalio, SSOMA Digital 360, Emperador Travel, todoritmos.com y otros sistemas y páginas web."
   og="proyectos"
   schemas={[breadcrumb([['Proyectos', '/proyectos']]), listSchema(projects.map((p) => [p.data.title, `/proyectos/${p.id}`]))]}
 >
-  <PageHead title="Mis proyectos" lead="Algunos son míos y otros los hice para clientes. Todos se pueden mostrar funcionando." />
+  <PageHead title="Mis proyectos" lead="Sistemas, aplicaciones y páginas web que he desarrollado, propios y para clientes." />
   <section class="more" style="padding-top:12px" aria-label="Lista de proyectos">
     <ul class="tiles">{projects.map((p) => <Tile project={p} nivel="h2" />)}</ul>
   </section>

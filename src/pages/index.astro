@@ -10,20 +10,20 @@ import { listSchema } from '@/lib/schema';
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 const big = projects.filter((p) => p.data.featured);
 const rest = projects.filter((p) => !p.data.featured);
-const frase = 'Trabajo en operaciones y programo los sistemas que a mí me hacían falta. Hoy también los hago para otras empresas.';
+const frase = 'Hola, soy Wilber Saico. Desarrollo sistemas, aplicaciones y páginas web para empresas y negocios.';
 const giran = ['p-rol', 'p-emp', 'p-vac', 'p-kum', 'p-racha', 'p-todo', null, 'p-t4t'];
 ---
 
 <BaseLayout
   title="Wilber Saico Suni | Sistemas web y apps en Perú"
-  description="Soy Wilber Saico Suni, desarrollador en Junín, Perú. Creo sistemas web, apps y páginas a medida. Mira Gestor360, Kumalio y otros que ya están funcionando."
+  description="Soy Wilber Saico Suni, desarrollador de sistemas web, aplicaciones y páginas web en Junín, Perú. Conoce mis proyectos y pide tu cotización."
   og="inicio"
   ogAlt="Wilber Saico, sistemas web y apps en Perú"
   preloadImage="/brand/wilber-saico-suni.webp"
   schemas={[listSchema(projects.map((p) => [p.data.title, `/proyectos/${p.id}`]))]}
 >
   <div class="hero">
-    <h1 class="name"><span class="ln"><span>Wilber</span></span> <span class="ln"><span>Saico</span></span><span class="sr"> Suni, desarrollador de sistemas web y apps en Perú</span></h1>
+    <h1 class="name"><span class="ln"><span>Wilber</span></span> <span class="ln"><span>Saico</span></span><span class="sr"> Suni, desarrollador de sistemas web y aplicaciones en Perú</span></h1>
     <div class="scene" id="scene">
       <div class="world">
         <div class="tilt" aria-hidden="true"><div class="ring" id="ring">
@@ -38,16 +38,16 @@ const giran = ['p-rol', 'p-emp', 'p-vac', 'p-kum', 'p-racha', 'p-todo', null, 'p
         <img class="me" src="/brand/wilber-saico-suni.webp" width="768" height="1024" alt="Wilber Saico Suni, con lentes, camisa negra y los brazos cruzados" fetchpriority="high" />
       </div>
     </div>
-    <p class="hint" aria-hidden="true">Gíralas con el dedo</p>
-    <div class="cta"><a class="btn" href="#sistemas">Mira lo que hice</a></div>
+    <p class="hint" aria-hidden="true">Desliza para girar</p>
+    <div class="cta"><a class="btn" href="#sistemas">Ver proyectos</a></div>
   </div>
 
   <section class="say" aria-label="Qué hago">
     <p>{frase.split(' ').map((w, i) => <Fragment><span style={`--n:${i}`}>{w}</span>{' '}</Fragment>)}</p>
-    <div class="row"><a class="lnk" href="/sobre-mi">Conóceme un poco más</a></div>
+    <div class="row"><a class="lnk" href="/sobre-mi">Más sobre mí</a></div>
   </section>
 
-  <div class="h" id="sistemas"><h2>Míralos funcionar</h2><p>Los pensé, los diseñé y los programé yo. Si uno se parece a lo que necesitas, te lo muestro en vivo.</p></div>
+  <div class="h" id="sistemas"><h2>Mis proyectos</h2><p>Estos son algunos de los sistemas y páginas web que he desarrollado.</p></div>
   <div class="stack">
     {big.map((p, i) => (
       <article class="sys" style={`--i:${i}`}>
@@ -69,17 +69,17 @@ const giran = ['p-rol', 'p-emp', 'p-vac', 'p-kum', 'p-racha', 'p-todo', null, 'p
     ))}
   </div>
 
-  <section class="more"><h2>También hice estos</h2><ul class="tiles">{rest.map((p) => <Tile project={p} />)}</ul></section>
+  <section class="more"><h2>Más proyectos</h2><ul class="tiles">{rest.map((p) => <Tile project={p} />)}</ul></section>
 
-  <section class="svc"><h2>¿En qué te ayudo?</h2><ServiceRows /></section>
+  <section class="svc"><h2>Servicios</h2><ServiceRows /></section>
 
   <section class="how">
-    <h2>Así trabajamos</h2>
+    <h2>Cómo trabajo</h2>
     <ol>
-      <li><h3>Me cuentas qué te quita tiempo</h3><p>Por WhatsApp o en una llamada corta. Si tienes el Excel o una foto del cuaderno, mejor.</p></li>
-      <li><h3>Te muestro cómo quedaría</h3><p>Ves las pantallas antes de que programe, y recibes el precio por escrito.</p></li>
-      <li><h3>Lo vas probando mientras lo hago</h3><p>Te paso un enlace con los avances. Pagas por partes, según lo que ya funciona.</p></li>
-      <li><h3>Queda a tu nombre</h3><p>Te entrego el código y los accesos, le enseño a tu equipo y sigo cerca por si algo falla.</p></li>
+      <li><h3>Me cuentas qué necesitas</h3><p>Me escribes por WhatsApp y conversamos sobre tu proyecto.</p></li>
+      <li><h3>Te envío una cotización</h3><p>El precio depende de las funciones que necesites.</p></li>
+      <li><h3>Desarrollo el proyecto</h3><p>Te muestro los avances para que me digas qué cambiar.</p></li>
+      <li><h3>Lo publico y te lo entrego</h3><p>Cuando lo apruebas, queda listo para usarse.</p></li>
     </ol>
   </section>
 </BaseLayout>

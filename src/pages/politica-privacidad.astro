@@ -4,23 +4,23 @@ import { SITE_CONFIG } from '@/config/site';
 const mail = SITE_CONFIG.contact.email;
 ---
 
-<LegalLayout title="Política de privacidad | wsaico" heading="Política de privacidad" description="Qué datos guarda wsaico.com cuando me escribes, para qué los uso y cómo pedir que los borre, según la Ley 29733 del Perú." updated="27 de diciembre de 2026">
-  <p>Esta página explica qué datos recibo cuando me escribes desde wsaico.com y qué hago con ellos.</p>
+<LegalLayout title="Política de privacidad | wsaico" heading="Política de privacidad" description="Política de privacidad de wsaico.com: qué datos se recogen, para qué se usan y cómo ejercer tus derechos según la Ley 29733 del Perú." updated="27 de diciembre de 2026">
+  <p>Esta política explica qué datos personales recibo por medio de wsaico.com y para qué los uso.</p>
   <h2>Quién es responsable</h2>
-  <p>{SITE_CONFIG.author.fullName}, persona natural que trabaja con el nombre wsaico, en Junín, Perú. Me puedes escribir a <a href={`mailto:${mail}`}>{mail}</a>.</p>
+  <p>{SITE_CONFIG.author.fullName}, persona natural que ofrece sus servicios con el nombre wsaico, en Junín, Perú. Correo de contacto: <a href={`mailto:${mail}`}>{mail}</a>.</p>
   <h2>Qué datos recibo</h2>
-  <p>Solo los que tú escribes en el formulario: tu nombre, tu negocio, tu número de WhatsApp, tu correo si lo pones y lo que me cuentas de tu proyecto. Junto con eso queda la dirección de la página desde la que escribiste.</p>
+  <p>Los que escribes en el formulario: nombre, empresa, número de WhatsApp, correo y los detalles de tu consulta. También se guarda la dirección de la página desde la que enviaste el formulario.</p>
   <h2>Para qué los uso</h2>
   <ul>
-    <li>Para entender lo que necesitas y prepararte un precio.</li>
+    <li>Para revisar tu consulta y preparar una cotización.</li>
     <li>Para responderte por WhatsApp o por correo.</li>
-    <li>Para avisarte que tu mensaje llegó.</li>
+    <li>Para confirmarte que recibí tu mensaje.</li>
   </ul>
-  <p>No los vendo, no los alquilo y no te envío publicidad.</p>
+  <p>No vendo ni comparto tus datos con terceros para publicidad.</p>
   <h2>Dónde se guardan</h2>
-  <p>La web funciona con servicios de otras empresas, que procesan los datos por encargo: Vercel aloja la página, Supabase guarda las solicitudes y Resend envía los correos. Sus servidores pueden estar fuera del Perú. La conexión va cifrada y solo yo tengo acceso a las solicitudes.</p>
+  <p>Para que la página funcione uso los servicios de Vercel, Supabase y Resend, que procesan los datos por encargo. Sus servidores pueden estar fuera del Perú. La conexión con la página es cifrada.</p>
   <h2>Cuánto tiempo</h2>
-  <p>El necesario para atender tu consulta, o mientras trabajemos juntos. Después los borro.</p>
+  <p>Los datos se conservan el tiempo necesario para atender tu consulta o mientras exista una relación de trabajo.</p>
   <h2>Tus derechos</h2>
-  <p>La Ley 29733 de protección de datos personales te permite ver, corregir o borrar tus datos, y oponerte a que los use. Escríbeme a <a href={`mailto:${mail}`}>{mail}</a> con el asunto «Mis datos» y lo atiendo dentro del plazo que marca la ley. Si no quedas conforme, puedes acudir a la Autoridad Nacional de Protección de Datos Personales.</p>
+  <p>La Ley 29733 de protección de datos personales te da derecho a acceder a tus datos, corregirlos, pedir que se eliminen u oponerte a su uso. Para hacerlo, escribe a <a href={`mailto:${mail}`}>{mail}</a> con el asunto «Datos personales». Tu solicitud se atenderá en el plazo que establece la ley. También puedes acudir a la Autoridad Nacional de Protección de Datos Personales.</p>
 </LegalLayout>

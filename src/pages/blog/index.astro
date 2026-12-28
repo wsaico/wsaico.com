@@ -8,12 +8,12 @@ const fecha = (d: Date) => new Intl.DateTimeFormat('es-PE', { day: 'numeric', mo
 ---
 
 <BaseLayout
-  title="Blog de Wilber Saico: sistemas sin enredos | wsaico"
-  description="Artículos cortos y claros sobre sistemas a medida, Excel, seguridad en el trabajo, páginas web y Google, escritos por Wilber Saico Suni."
+  title="Blog de Wilber Saico sobre sistemas y páginas web"
+  description="Artículos de Wilber Saico Suni sobre sistemas a medida, Excel, seguridad en el trabajo, páginas web y posicionamiento en Google."
   og="blog"
   schemas={[breadcrumb([['Blog', '/blog']]), listSchema(posts.map((p) => [p.data.title, `/blog/${p.id}`]))]}
 >
-  <PageHead title="Blog" lead="Respuestas a lo que más me preguntan, sin palabras difíciles." />
+  <PageHead title="Blog" lead="Artículos sobre sistemas, páginas web, Excel y seguridad en el trabajo." />
   <section class="sec" style="padding-top:40px" aria-label="Artículos">
     <ul class="arts">
       {posts.map((p) => <li><a href={`/blog/${p.id}`}><small><time datetime={p.data.pubDate.toISOString().slice(0, 10)}>{fecha(p.data.pubDate)}</time></small><h2>{p.data.title}</h2><p>{p.data.description}</p></a></li>)}

@@ -5,29 +5,27 @@ import Faq from '@/components/Faq.astro';
 import { breadcrumb, faqSchema } from '@/lib/schema';
 
 const pasos = [
-  ['Me cuentas qué te quita tiempo', 'Por WhatsApp o en una llamada corta. No hace falta que sepas de sistemas. Si tienes el Excel, el formato impreso o una foto del cuaderno, con eso empezamos.'],
-  ['Te digo si vale la pena', 'A veces el problema se arregla ordenando un archivo o con un programa que ya existe. Si es así, te lo digo y te ahorras el dinero.'],
-  ['Te muestro cómo quedaría', 'Ves las pantallas en tu celular antes de que programe nada. Corregimos ahí, cuando todavía es fácil. Recibes el precio y lo que incluye por escrito.'],
-  ['Lo vas probando mientras lo hago', 'Te paso un enlace con los avances y lo prueba también la gente que lo va a usar. Pagas por partes, según lo que ya funciona.'],
-  ['Queda a tu nombre', 'Te entrego el código y los accesos, y le enseño a tu equipo. Los primeros días estoy atento, porque siempre aparece algo que nadie había visto.'],
+  ['Me cuentas qué necesitas', 'Me escribes por WhatsApp o llenas el formulario. Cuéntame a qué se dedica tu negocio y qué necesitas resolver.'],
+  ['Conversamos los detalles', 'Vemos qué funciones necesitas, quiénes lo van a usar y si ya tienes formatos o archivos de Excel.'],
+  ['Te envío la cotización', 'El precio depende de las funciones y del tamaño del proyecto.'],
+  ['Desarrollo el proyecto', 'Te muestro los avances para que los revises y me digas qué cambiar.'],
+  ['Publicación y entrega', 'Cuando lo apruebas, lo publico y te lo entrego.'],
 ];
 const faqs = [
-  { question: '¿Cómo se paga?', answer: 'Por partes. Una al empezar y las demás cuando vas viendo funcionar lo que acordamos. Nunca todo por adelantado.' },
-  { question: '¿Qué necesitas de mí?', answer: 'Ejemplos reales de lo que haces hoy y una persona de tu equipo que pueda responder dudas y probar los avances.' },
-  { question: '¿Trabajas a distancia?', answer: 'Sí, con todo el Perú. Si estás en Jauja o Huancayo también nos podemos reunir.' },
-  { question: '¿Y si después quiero cambios?', answer: 'Los hacemos. Cada entrega tiene un tiempo de garantía para corregir lo que falle, y queda escrito en la propuesta. Una función nueva se cotiza aparte, antes de empezar.' },
-  { question: '¿Quién hace el trabajo?', answer: 'Yo. Hablas con la misma persona que diseña y programa, así que nada se pierde en el camino.' },
+  { question: '¿Cuánto cuesta un proyecto?', answer: 'Depende de lo que necesites. Escríbeme los detalles y te envío una cotización.' },
+  { question: '¿Cuánto tiempo demora?', answer: 'Depende del tamaño del proyecto. Una página web toma menos tiempo que un sistema completo.' },
+  { question: '¿Con quién hablo durante el proyecto?', answer: 'Conmigo. Yo hago el desarrollo y respondo tus consultas.' },
 ];
 ---
 
 <BaseLayout
-  title="Cómo trabajo: pasos, pagos y entrega | wsaico"
-  description="Así es hacer un sistema conmigo: ves las pantallas antes de empezar, pruebas los avances, pagas por partes y todo queda a tu nombre."
+  title="Cómo trabajo: de la consulta a la entrega | wsaico"
+  description="Pasos para desarrollar un sistema, una aplicación o una página web con Wilber Saico: consulta, cotización, desarrollo, revisión y entrega."
   og="proceso"
   schemas={[breadcrumb([['Cómo trabajo', '/proceso']]), faqSchema(faqs)]}
-  cierre={{ titulo: 'Empecemos por el primer paso', texto: 'Escríbeme qué te quita tiempo. No te compromete a nada.' }}
+  cierre={{ titulo: 'Cuéntame qué necesitas', texto: 'Escríbeme por WhatsApp y conversamos sobre tu proyecto.' }}
 >
-  <PageHead title="Cómo trabajo" lead="Sin sorpresas. Sabes qué se está haciendo, cuánto cuesta y cuándo lo vas a ver." />
+  <PageHead title="Cómo trabajo" lead="Estos son los pasos para desarrollar un sistema, una aplicación o una página web." />
   <section class="how"><h2>Los pasos</h2><ol>{pasos.map(([t, p]) => <li><h3>{t}</h3><p>{p}</p></li>)}</ol></section>
-  <section class="sec par" style="padding-top:0"><h2>Lo que suelen preguntar</h2><Faq items={faqs} /></section>
+  <section class="sec par" style="padding-top:0"><h2>Preguntas frecuentes</h2><Faq items={faqs} /></section>
 </BaseLayout>

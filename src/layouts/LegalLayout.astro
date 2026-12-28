@@ -10,7 +10,7 @@ interface Props {
 const { title, heading, description, updated } = Astro.props;
 ---
 
-<BaseLayout title={title} description={description} cierre={{ titulo: '¿Alguna duda?', texto: 'Pregúntame lo que no te quede claro.' }}>
+<BaseLayout title={title} description={description} cierre={{ titulo: '¿Tienes alguna duda?', texto: 'Escríbeme por WhatsApp o por correo.' }}>
   <PageHead title={heading} medio lead={`Actualizado el ${updated}.`} />
   <div class="sec" style="padding-top:50px"><div class="prosa"><slot /></div></div>
 </BaseLayout>

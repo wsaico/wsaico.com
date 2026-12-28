@@ -19,7 +19,7 @@ export function personSchema() {
     image: absolute('/brand/wilber-saico-suni.jpg'),
     jobTitle: SITE_CONFIG.author.role,
     description:
-      'Desarrollador de sistemas web y apps en Junín, Perú. Creador de Gestor360, Kumalio, SSOMA Digital 360 y todoritmos.com.',
+      'Desarrollador de sistemas web y aplicaciones en Junín, Perú. Creador de Gestor360, Kumalio, SSOMA Digital 360 y todoritmos.com.',
     email: `mailto:${SITE_CONFIG.contact.email}`,
     telephone: SITE_CONFIG.contact.phone,
     address: { '@type': 'PostalAddress', addressRegion: 'Junín', addressCountry: 'PE' },
@@ -39,7 +39,7 @@ export function siteGraph() {
         '@id': ID.business,
         name: SITE_CONFIG.name,
         alternateName: [`wsaico, de ${SITE_CONFIG.author.fullName}`, SITE_CONFIG.author.name],
-        description: 'Sistemas web, apps móviles y sitios web hechos a medida en Perú.',
+        description: 'Desarrollo de sistemas web, aplicaciones móviles y páginas web en Perú.',
         url: absolute('/'),
         logo: absolute('/icon-512.png'),
         image: absolute('/og/inicio.jpg'),

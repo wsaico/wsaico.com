@@ -19,13 +19,13 @@ export const SITE_CONFIG = {
     name: 'Wilber Saico',
     /** Nombre completo, para buscadores y páginas legales. */
     fullName: 'Wilber Saico Suni',
-    role: 'Desarrollador de sistemas web y apps',
+    role: 'Desarrollador de sistemas web y aplicaciones',
   },
   contact: {
     email: 'wilber@wsaico.com',
     phone: `+${PHONE}`,
     phoneDisplay: '930 289 521',
-    whatsappUrl: wa('Hola Wilber, vi tu web y quiero contarte lo que necesito.'),
+    whatsappUrl: wa('Hola Wilber, vi tu página web y quiero hacerte una consulta.'),
   },
   nav: [
     { label: 'Proyectos', href: '/proyectos' },

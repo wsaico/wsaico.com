@@ -16,7 +16,7 @@ const d = project.data;
 const { Content } = await render(project);
 const path = `/proyectos/${project.id}`;
 const og = `proyectos/${project.id}`;
-const ask = d.ctaMessage ?? `Hola Wilber, vi ${d.title} en tu web y quiero algo parecido.`;
+const ask = d.ctaMessage ?? `Hola Wilber, vi ${d.title} en tu página web y necesito algo parecido.`;
 ---
 
 <BaseLayout
@@ -30,7 +30,7 @@ const ask = d.ctaMessage ?? `Hola Wilber, vi ${d.title} en tu web y quiero algo 
     projectSchema({ name: d.title, description: d.seoDescription, path, og, url: d.url, web: d.website }),
     ...(d.faqs.length ? [faqSchema(d.faqs)] : []),
   ]}
-  cierre={{ titulo: d.kind === 'cliente' ? '¿Quieres algo así para tu negocio?' : d.cta ? '¿Te lo muestro en vivo?' : '¿Tienes algo parecido en mente?', texto: 'Escríbeme y conversamos. Te respondo yo.', mensaje: ask }}
+  cierre={{ titulo: d.cta ? '¿Quieres más información?' : '¿Necesitas algo parecido?', texto: 'Escríbeme por WhatsApp y conversamos.', mensaje: ask }}
 >
   <article>
     <div class="ph sis" style={`--bg:${d.bg};--fg:${d.fg};--bf:${d.art === 'ssoma' ? '#1d1a2b' : '#fff'};--dot:${d.dot};view-transition-name:p-${project.id}`}>
@@ -46,20 +46,20 @@ const ask = d.ctaMessage ?? `Hola Wilber, vi ${d.title} en tu web y quiero algo 
       <Art project={project} first />
     </div>
 
-    <section class="sec par"><h2>Por qué existe</h2><div class="cuerpo prosa"><Content /></div></section>
+    <section class="sec par"><h2>Qué es</h2><div class="cuerpo prosa"><Content /></div></section>
 
     <section class="sec">
-      <h2>Qué hace</h2>
+      <h2>Funciones</h2>
       <ul class="fun">{d.points.map((p) => <li><h3>{p.t}</h3><p>{p.d}</p></li>)}</ul>
       {d.gallery.length > 0 && (
         <ul class="tira" tabindex="0" aria-label={`Pantallas de ${d.title}`}>
           {d.gallery.map((g) => <li><img src={g.src} width="640" height="1138" alt={g.alt} loading="lazy" /></li>)}
         </ul>
       )}
-      <p class="stackl">Hecho con: {d.stack}</p>
+      <p class="stackl">Tecnología: {d.stack}</p>
     </section>
 
-    {d.faqs.length > 0 && <section class="sec par"><h2>Lo que suelen preguntar</h2><Faq items={d.faqs} /></section>}
+    {d.faqs.length > 0 && <section class="sec par"><h2>Preguntas frecuentes</h2><Faq items={d.faqs} /></section>}
   </article>
 
   <a class="sig-p" href={`/proyectos/${next.id}`} style={`--bg:${next.data.bg};--fg:${next.data.fg};view-transition-name:p-${next.id}`}>

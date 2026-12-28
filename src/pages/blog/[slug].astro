@@ -31,14 +31,14 @@ const fecha = new Intl.DateTimeFormat('es-PE', { day: 'numeric', month: 'long', 
 >
   <article>
     <PageHead title={d.title} medio volver={{ href: '/blog', label: 'Blog' }}>
-      <p style="margin-top:20px">Por <a href="/sobre-mi">Wilber Saico</a>, actualizado el <time datetime={modified.toISOString().slice(0, 10)}>{fecha}</time>. Se lee en {minutes} minutos.</p>
+      <p style="margin-top:20px">Por <a href="/sobre-mi">Wilber Saico</a>, actualizado el <time datetime={modified.toISOString().slice(0, 10)}>{fecha}</time>. {minutes} minutos de lectura.</p>
     </PageHead>
     <div class="sec" style="padding-top:54px"><div class="prosa"><Content /></div></div>
   </article>
   {service && (
-    <a class="sig-p" style="--bg:var(--s)" href={`/servicios/${service.id}`}>Si quieres que lo vea contigo<b style="font-size:clamp(36px,9vw,84px)">{service.data.title}</b></a>
+    <a class="sig-p" style="--bg:var(--s)" href={`/servicios/${service.id}`}>Servicio relacionado<b style="font-size:clamp(36px,9vw,84px)">{service.data.title}</b></a>
   )}
-  <section class="sec" aria-labelledby="mas"><h2 id="mas">Sigue leyendo</h2>
+  <section class="sec" aria-labelledby="mas"><h2 id="mas">Más artículos</h2>
     <ul class="arts" style="margin-top:20px">{others.map((p) => <li><a href={`/blog/${p.id}`}><h3>{p.data.title}</h3><p>{p.data.description}</p></a></li>)}</ul>
   </section>
 </BaseLayout>

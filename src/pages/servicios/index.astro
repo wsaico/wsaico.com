@@ -9,11 +9,11 @@ const services = (await getCollection('services')).sort((a, b) => a.data.order -
 
 <BaseLayout
   title="Servicios: sistemas, apps y páginas web | wsaico"
-  description="Sistemas web a medida, apps para celular, páginas web, automatización, seguridad en el trabajo y SEO. Trabajas directo con Wilber Saico, en Perú."
+  description="Servicios de Wilber Saico Suni en Perú: sistemas web a medida, aplicaciones móviles, páginas web, automatización, sistemas SSOMA, SEO y soporte."
   og="servicios"
   schemas={[breadcrumb([['Servicios', '/servicios']]), listSchema(services.map((s) => [s.data.title, `/servicios/${s.id}`]))]}
-  cierre={{ titulo: '¿No sabes cuál es tu caso?', texto: 'Cuéntame qué pasa en tu negocio y te digo por dónde empezaría. Si no necesitas un sistema, también te lo digo.' }}
+  cierre={{ titulo: 'Cuéntame qué necesitas', texto: 'Si no sabes qué servicio elegir, escríbeme y lo vemos.' }}
 >
-  <PageHead title="¿En qué te ayudo?" medio lead="Hablas conmigo desde el primer mensaje hasta que lo estás usando." />
-  <section class="svc" style="padding-top:26px;padding-bottom:90px" aria-label="Lista de servicios"><h2 class="sr">Servicios</h2><ServiceRows /></section>
+  <PageHead title="Servicios" lead="Desarrollo sistemas, aplicaciones y páginas web para empresas y negocios." />
+  <section class="svc" style="padding-top:26px;padding-bottom:90px" aria-label="Lista de servicios"><h2 class="sr">Lista de servicios</h2><ServiceRows /></section>
 </BaseLayout>

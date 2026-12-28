@@ -5,17 +5,17 @@ const mail = SITE_CONFIG.contact.email;
 const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
 ---
 
-<LegalLayout title="Política de cookies | wsaico" heading="Política de cookies" description="Esta web no usa cookies de publicidad ni te sigue por internet. Aquí te cuento qué usa y cómo controlarlo." updated="27 de diciembre de 2026">
-  <p>Esta web no usa cookies propias. No hay cookies de publicidad ni programas que te sigan por otras páginas, y por eso no te pongo un aviso encima al entrar.</p>
+<LegalLayout title="Política de cookies | wsaico" heading="Política de cookies" description="Política de cookies de wsaico.com. Esta página no usa cookies propias ni cookies de publicidad." updated="27 de diciembre de 2026">
+  <p>Esta página no usa cookies propias ni cookies de publicidad.</p>
   {siteKey && (
     <Fragment>
       <h2>El formulario</h2>
-      <p>En la página para pedir un precio funciona Turnstile, de Cloudflare. Sirve para distinguir a una persona de un robot y puede guardar un dato técnico en tu navegador con ese único fin.</p>
+      <p>El formulario de cotización usa Turnstile, de Cloudflare, para comprobar que lo envía una persona. Este servicio puede guardar un dato técnico en tu navegador.</p>
     </Fragment>
   )}
-  <h2>Enlaces a otras webs</h2>
-  <p>Si sales hacia WhatsApp, LinkedIn o la web de uno de mis proyectos, ahí se aplican las reglas de cada sitio.</p>
-  <h2>Cómo borrar cookies</h2>
-  <p>Desde los ajustes de tu navegador puedes ver, bloquear o borrar lo que guardan las páginas que visitas.</p>
-  <p>¿Dudas? Escríbeme a <a href={`mailto:${mail}`}>{mail}</a>.</p>
+  <h2>Enlaces a otras páginas</h2>
+  <p>Los enlaces a WhatsApp, LinkedIn y otras páginas tienen sus propias políticas de cookies.</p>
+  <h2>Cómo eliminar cookies</h2>
+  <p>Puedes ver, bloquear o eliminar las cookies desde la configuración de tu navegador.</p>
+  <p>Si tienes dudas, escríbeme a <a href={`mailto:${mail}`}>{mail}</a>.</p>
 </LegalLayout>

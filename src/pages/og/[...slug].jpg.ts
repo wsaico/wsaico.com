@@ -34,14 +34,14 @@ function wrap(text: string, max: number): string[] {
 
 export const getStaticPaths = (async () => {
   const pages: Record<string, Card> = {
-    inicio: { ...light, title: 'Wilber Saico', small: 'Sistemas web y apps que ya funcionan', image: wilber },
-    'sobre-mi': { ...light, title: 'Hola, soy Wilber', small: 'Operaciones y sistemas', image: wilber },
-    contacto: { ...light, title: 'Hablemos', small: 'WhatsApp 930 289 521', image: wilber },
-    cotizar: { ...light, title: 'Cuéntame qué necesitas', small: 'Te respondo con un precio por escrito', image: wilber },
+    inicio: { ...light, title: 'Wilber Saico', small: 'Sistemas, aplicaciones y páginas web', image: wilber },
+    'sobre-mi': { ...light, title: 'Hola, soy Wilber', small: 'Desarrollador web y de apps', image: wilber },
+    contacto: { ...light, title: 'Contacto', small: 'WhatsApp 930 289 521', image: wilber },
+    cotizar: { ...light, title: 'Pide tu cotización', small: 'WhatsApp 930 289 521', image: wilber },
     proyectos: { ...light, title: 'Mis proyectos', small: 'Gestor360, Kumalio, SSOMA Digital 360 y más' },
-    servicios: { ...light, title: '¿En qué te ayudo?', small: 'Sistemas, apps y páginas web a medida' },
-    proceso: { ...light, title: 'Cómo trabajo', small: 'Ves las pantallas antes de empezar' },
-    blog: { ...light, title: 'Blog', small: 'Sistemas explicados sin enredos' },
+    servicios: { ...light, title: 'Servicios', small: 'Sistemas, aplicaciones y páginas web' },
+    proceso: { ...light, title: 'Cómo trabajo', small: 'De la consulta a la entrega' },
+    blog: { ...light, title: 'Blog', small: 'Sistemas, páginas web y Excel' },
   };
   const art: Record<string, Card['image']> = {
     'gestor-360': { file: 'gestor.png', x: 690, y: 20, w: 430, h: 633 },
@@ -54,7 +54,7 @@ export const getStaticPaths = (async () => {
     const dark = p.data.art === 'ssoma';
     return [`proyectos/${p.id}`, { title: p.data.title, small: p.data.status, bg: p.data.bg, fg: p.data.fg, accent: dark ? COLORS.accentOnDark : p.data.fg, image: art[p.id] }] as const;
   });
-  const services = (await getCollection('services')).map((s) => [`servicios/${s.id}`, { ...light, title: s.data.title, small: 'Hecho por Wilber Saico' }] as const);
+  const services = (await getCollection('services')).map((s) => [`servicios/${s.id}`, { ...light, title: s.data.title, small: 'Wilber Saico, desarrollador' }] as const);
   const posts = (await getCollection('blog')).map(
     (b) => [`blog/${b.id}`, { bg: COLORS.ink, fg: COLORS.paper, accent: COLORS.accentOnDark, title: b.data.title, small: 'Blog de Wilber Saico' }] as const,
   );

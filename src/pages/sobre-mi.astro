@@ -9,41 +9,42 @@ const mios = ['todoritmos-plataforma-seo', 'inspector-360-ssoma', 'gestor-360', 
 ---
 
 <BaseLayout
-  title="Quién es Wilber Saico Suni | wsaico"
-  description="Wilber Saico Suni trabaja en operaciones y programa sistemas desde 2016 en Junín, Perú. Es el creador de Gestor360, Kumalio y todoritmos.com."
+  title="Wilber Saico Suni, desarrollador web en Perú | wsaico"
+  description="Wilber Saico Suni es desarrollador de sistemas web y aplicaciones en Junín, Perú. Es el creador de Gestor360, Kumalio y todoritmos.com."
   type="profile"
   og="sobre-mi"
-  ogAlt="Wilber Saico Suni, desarrollador de sistemas web y apps"
+  ogAlt="Wilber Saico Suni, desarrollador de sistemas web y aplicaciones"
   schemas={[profilePage(), breadcrumb([['Sobre mí', '/sobre-mi']])]}
   preloadImage="/brand/wilber-saico-suni.webp"
 >
   <div class="yo">
     <div class="txt">
       <h1>Hola, soy Wilber</h1>
-      <p class="ld">Trabajo en operaciones en la sierra central del Perú, y programo desde 2016. Lo que hago firma como wsaico.</p>
+      <p class="ld">Soy desarrollador de sistemas web y aplicaciones, y vivo en Junín, Perú.</p>
     </div>
     <img src="/brand/wilber-saico-suni.webp" width="768" height="1024" alt="Wilber Saico Suni, con lentes, camisa negra y los brazos cruzados" fetchpriority="high" />
   </div>
 
   <section class="sec par">
-    <h2>Dos trabajos que se ayudan</h2>
+    <h2>Quién soy</h2>
     <div class="cuerpo prosa">
-      <p>Mi nombre completo es Wilber Saico Suni. De día coordino equipos y turnos. El resto del tiempo diseño y programo sistemas.</p>
-      <p>Uno alimenta al otro. En operaciones veo de cerca lo que no funciona: el formato que nadie llena completo, el reporte que se arma a mano, el dato que se pide tres veces. Después me siento a resolverlo.</p>
-      <p>También sé qué pasa cuando un sistema es lento o complicado. La gente vuelve al cuaderno, y con razón. Por eso prefiero hacer algo simple que se use, antes que algo enorme que se vea bien en una presentación.</p>
+      <p>Mi nombre completo es Wilber Saico Suni. Empecé en 2016 con todoritmos.com, una página de ritmos para teclados Korg y Yamaha.</p>
+      <p>Después desarrollé mis propios sistemas, como Gestor360 para el control de personal y Kumalio para gimnasios. También hago proyectos para clientes, como la página de Emperador Travel y las herramientas de T4T Academy.</p>
+      <p>wsaico es mi marca. Con ese nombre presento mis proyectos y mis servicios.</p>
     </div>
   </section>
 
   <section class="sec par">
-    <h2>Lo que puedes esperar</h2>
+    <h2>Qué hago</h2>
     <ul class="simple">
-      <li>Te hablo claro. Si algo no te conviene, te lo digo.</li>
-      <li>Ves lo que hago desde los primeros días.</li>
-      <li>Lo que pagas queda a tu nombre: código, dominio y accesos.</li>
-      <li>El que responde tu mensaje es el mismo que hace el trabajo.</li>
+      <li>Sistemas web a medida</li>
+      <li>Aplicaciones para celular</li>
+      <li>Páginas web y tiendas en línea</li>
+      <li>Sistemas de seguridad y salud en el trabajo</li>
+      <li>Automatización, posicionamiento en Google y soporte</li>
     </ul>
   </section>
 
-  <section class="more"><h2>Un poco de mi camino</h2><ul class="tiles">{mios.map((p) => <Tile project={p} />)}</ul></section>
-  <section class="sec" style="padding-top:44px"><div class="row"><a class="lnk" href={SITE_CONFIG.social.linkedin} rel="me">Mi LinkedIn</a><a class="lnk" href={SITE_CONFIG.social.github} rel="me">Mi GitHub</a><a class="lnk" href="/proyectos">Todos mis proyectos</a></div></section>
+  <section class="more"><h2>Algunos de mis proyectos</h2><ul class="tiles">{mios.map((p) => <Tile project={p} />)}</ul></section>
+  <section class="sec" style="padding-top:44px"><div class="row"><a class="lnk" href={SITE_CONFIG.social.linkedin} rel="me">LinkedIn</a><a class="lnk" href={SITE_CONFIG.social.github} rel="me">GitHub</a><a class="lnk" href="/proyectos">Ver todos los proyectos</a></div></section>
 </BaseLayout>
