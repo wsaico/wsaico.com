@@ -25,7 +25,7 @@ export function personSchema() {
     address: { '@type': 'PostalAddress', addressRegion: 'Junín', addressCountry: 'PE' },
     knowsLanguage: 'es',
     knowsAbout: ['Sistemas a medida', 'Sistemas para cumplimiento normativo', 'Aplicaciones móviles', 'Control de asistencia', 'Seguridad y salud en el trabajo', 'SEO'],
-    sameAs: [SITE_CONFIG.social.linkedin, SITE_CONFIG.social.github],
+    sameAs: [SITE_CONFIG.social.linkedin],
   };
 }
 

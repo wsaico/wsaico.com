@@ -35,7 +35,6 @@ export const SITE_CONFIG = {
     { label: 'Blog', href: '/blog' },
   ] satisfies NavItem[],
   social: {
-    github: 'https://github.com/wsaico',
     linkedin: 'https://www.linkedin.com/in/wsaico',
   },
 } as const;
