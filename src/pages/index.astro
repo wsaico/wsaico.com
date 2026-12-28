@@ -13,8 +13,8 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
 const big = projects.filter((p) => p.data.featured);
 const rest = projects.filter((p) => !p.data.featured);
 const frase = 'Hola, soy Wilber Saico. Desarrollo sistemas a medida, aplicaciones y páginas web para empresas de cualquier industria.';
-// miniaturas que acompañan a la frase, después de cada palabra
-const mini: Record<string, string> = { 'medida,': 'p-rol', aplicaciones: 'p-kum', web: 'p-emp' };
+// lo que hago va en violeta
+const violeta = /^(sistemas|a|medida,|aplicaciones|páginas|web)$/;
 const giran = ['p-rol', 'p-emp', 'p-vac', 'p-kum', 'p-racha', 'p-todo', null, 'p-t4t'];
 ---
 
@@ -51,7 +51,7 @@ const giran = ['p-rol', 'p-emp', 'p-vac', 'p-kum', 'p-racha', 'p-todo', null, 'p
   </div>
 
   <section class="say" aria-label="Qué hago">
-    <p>{frase.split(' ').map((w, i) => <Fragment><span style={`--n:${i}`}>{w}</span>{' '}{mini[w] && <Fragment><img class="mi" style={`--n:${i}`} src={`/img/${mini[w]}.webp`} width="420" height="600" alt="" loading="lazy" />{' '}</Fragment>}</Fragment>)}</p>
+    <p>{frase.split(' ').map((w, i) => <Fragment><span class:list={{ v: violeta.test(w) }} style={`--n:${i}`}>{w}</span>{' '}</Fragment>)}</p>
     <div class="row"><a class="lnk" href="/sobre-mi">Más sobre mí</a></div>
   </section>
 
