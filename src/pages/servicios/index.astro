@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHead from '@/components/PageHead.astro';
+import AMedida from '@/components/AMedida.astro';
 import ServiceRows from '@/components/ServiceRows.astro';
 import { breadcrumb, listSchema } from '@/lib/schema';
 const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
@@ -14,6 +15,7 @@ const services = (await getCollection('services')).sort((a, b) => a.data.order -
   schemas={[breadcrumb([['Servicios', '/servicios']]), listSchema(services.map((s) => [s.data.title, `/servicios/${s.id}`]))]}
   cierre={{ titulo: 'Cuéntame qué necesitas', texto: 'Si no sabes qué servicio elegir, escríbeme y lo vemos.' }}
 >
-  <PageHead title="Servicios" lead="Desarrollo sistemas, aplicaciones y páginas web para empresas y negocios." />
-  <section class="svc" style="padding-top:26px;padding-bottom:90px" aria-label="Lista de servicios"><h2 class="sr">Lista de servicios</h2><ServiceRows /></section>
+  <PageHead title="Servicios" lead="Desarrollo sistemas a medida, aplicaciones y páginas web para empresas de cualquier industria." />
+  <section class="svc" style="padding-top:26px;padding-bottom:10px" aria-label="Lista de servicios"><h2 class="sr">Lista de servicios</h2><ServiceRows /></section>
+  <AMedida />
 </BaseLayout>

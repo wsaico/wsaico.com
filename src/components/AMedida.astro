@@ -1,0 +1,30 @@
+---
+const rubros = ['Construcción', 'Transporte', 'Minería', 'Comercio', 'Agroindustria', 'Salud', 'Turismo', 'Restaurantes', 'Gimnasios', 'Manufactura', 'Almacenes', 'Servicios'];
+const filas = [rubros.slice(0, 6), rubros.slice(6)];
+---
+
+<section class="med">
+  <div class="cab-m">
+    <h2>Sistemas a medida para tu empresa</h2>
+    <p>Desarrollo sistemas personalizados para empresas de cualquier industria. El sistema se adapta a tu empresa y a las normas que tiene que cumplir.</p>
+  </div>
+  <div class="rub" aria-hidden="true">
+    {filas.map((f, i) => <div class:list={['cin', { rev: i === 1 }]}>{[0, 1, 2, 3].map(() => f.map((r) => <span>{r}</span>))}</div>)}
+  </div>
+  <ul class="tri">
+    <li>
+      <h3>Para cualquier industria</h3>
+      <p>Puede ser una constructora, un almacén, una clínica o una tienda. El sistema se desarrolla según los procesos y las áreas de tu empresa.</p>
+    </li>
+    <li>
+      <h3>Personalizado</h3>
+      <p>Tiene las funciones, los formatos y los reportes que necesitas. También puede llevar el logo y los colores de tu empresa.</p>
+      <a class="lnk" href="/servicios/sistemas-web-a-medida">Ver sistemas a medida</a>
+    </li>
+    <li>
+      <h3>De acuerdo con la normativa vigente</h3>
+      <p>Si tu empresa debe cumplir una ley o un reglamento, el sistema incluye los registros y controles que pide esa norma. Por ejemplo, la Ley 29783 de seguridad y salud en el trabajo.</p>
+      <a class="lnk" href="/servicios/sistemas-ssoma-e-inspecciones-campo">Ver sistemas de seguridad en el trabajo</a>
+    </li>
+  </ul>
+</section>

@@ -208,6 +208,25 @@ button { background: none; border: 0; cursor: pointer; }
 .bud i { height: 28px; border-radius: 10px; background: #17151f; width: var(--w); transform-origin: 0 50%; }
 @keyframes bar { from { transform: scaleX(0.1); } }
 
+/* sistemas a medida */
+.med { padding: 100px 0 30px; overflow-x: clip; }
+.cab-m { padding: 0 var(--g); }
+.med h2 { font-size: clamp(38px, 10vw, 96px); max-width: 10em; }
+.cab-m p { margin-top: 20px; max-width: 31em; font-size: clamp(18px, 4.7vw, 22px); line-height: 1.4; text-wrap: pretty; }
+.rub { display: grid; gap: 10px; margin: 36px 0 30px; }
+.cin { display: flex; gap: 10px; width: max-content; animation: cin 60s linear infinite; }
+.cin.rev { animation-direction: reverse; }
+.cin span { background: var(--s); border-radius: 99px; padding: 11px 20px; font-weight: 600; font-size: 18px; white-space: nowrap; }
+.cin.rev span { background: var(--k); color: var(--p); }
+@keyframes cin { to { transform: translateX(calc(-25% - 2.5px)); } }
+.tri { display: grid; gap: 12px; padding: 0 10px; }
+.tri li { border-radius: 30px; padding: 28px 24px 26px; background: var(--s2); display: flex; flex-direction: column; align-items: flex-start; }
+.tri li:nth-child(2) { background: var(--s); }
+.tri li:nth-child(3) { background: var(--k); color: var(--p); }
+.tri h3 { font-size: clamp(28px, 7.4vw, 40px); line-height: 1.04; }
+.tri p { margin-top: 14px; max-width: 30em; text-wrap: pretty; }
+.tri .lnk { margin-top: 8px; }
+
 /* lista grande de servicios */
 .svc { padding: 96px 0 20px; }
 .svc h2 { font-size: clamp(38px, 10vw, 96px); padding: 0 var(--g); margin-bottom: 26px; }
@@ -348,7 +367,7 @@ button { background: none; border: 0; cursor: pointer; }
   .card { animation: inn linear both, sink linear both; animation-timeline: --c, --st; animation-range: entry 0% entry 90%, exit-crossing calc(var(--i) * 25%) exit-crossing calc(var(--i) * 25% + 25%); }
   .sys:last-child .card { animation: inn linear both; animation-timeline: --c; animation-range: entry 0% entry 90%; }
   .sys .fl { animation: fl linear both; animation-timeline: --c; animation-range: entry 20% entry 100%; }
-  .t, .vias a { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+  .t, .vias a, .tri li { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
   .bud i { animation: bar linear both; animation-timeline: view(); animation-range: entry 20% cover 40%; }
   .how ol::after { animation: ln linear both; animation-timeline: --ln; animation-range: cover 25% cover 72%; }
   .pf .lt, .pf .pt { animation-duration: auto; animation-delay: 0s; animation-timing-function: linear; animation-timeline: --ft; animation-range: entry calc(4% + var(--q) * 7%) entry calc(46% + var(--q) * 7%); }
@@ -393,6 +412,14 @@ button { background: none; border: 0; cursor: pointer; }
   .t .web { left: 34px; top: 4%; width: 110%; }
   .t .tab { inset: 2% 34px auto; }
   .t .tel { top: 3%; }
+  .med { padding: 150px 0 20px; }
+  .cab-m { display: grid; grid-template-columns: 6fr 5fr; gap: 5vw; align-items: end; }
+  .cab-m p { margin: 0; }
+  .rub { margin: 60px 0 44px; }
+  .cin span { font-size: 21px; padding: 14px 26px; }
+  .tri { grid-template-columns: repeat(3, 1fr); gap: 14px; padding: 0 18px; }
+  .tri li { border-radius: 44px; padding: 36px 34px 30px; min-height: 340px; }
+  .tri .lnk { margin-top: auto; padding-top: 24px; }
   .svc { padding-top: 150px; }
   .svc a { grid-template-columns: 6fr 5fr; align-items: center; padding-block: 30px; }
   .how { display: grid; grid-template-columns: 5fr 6fr; gap: 5vw; padding-block: 170px; }

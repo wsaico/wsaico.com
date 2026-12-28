@@ -24,7 +24,7 @@ export function personSchema() {
     telephone: SITE_CONFIG.contact.phone,
     address: { '@type': 'PostalAddress', addressRegion: 'Junín', addressCountry: 'PE' },
     knowsLanguage: 'es',
-    knowsAbout: ['Sistemas web a medida', 'Aplicaciones móviles', 'Control de asistencia', 'Seguridad y salud en el trabajo', 'SEO'],
+    knowsAbout: ['Sistemas a medida', 'Sistemas para cumplimiento normativo', 'Aplicaciones móviles', 'Control de asistencia', 'Seguridad y salud en el trabajo', 'SEO'],
     sameAs: [SITE_CONFIG.social.linkedin, SITE_CONFIG.social.github],
   };
 }
@@ -39,7 +39,7 @@ export function siteGraph() {
         '@id': ID.business,
         name: SITE_CONFIG.name,
         alternateName: [`wsaico, de ${SITE_CONFIG.author.fullName}`, SITE_CONFIG.author.name],
-        description: 'Desarrollo de sistemas web, aplicaciones móviles y páginas web en Perú.',
+        description: 'Desarrollo de sistemas a medida para empresas de cualquier industria, aplicaciones móviles y páginas web en Perú.',
         url: absolute('/'),
         logo: absolute('/icon-512.png'),
         image: absolute('/og/inicio.jpg'),
