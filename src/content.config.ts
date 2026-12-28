@@ -37,6 +37,8 @@ const projects = defineCollection({
     shot: z.object({ src: z.string(), width: z.number(), height: z.number(), alt: z.string() }).optional(),
     url: z.string().url().optional(),
     urlLabel: z.string().optional(),
+    /** Ficha en Google Play. */
+    play: z.string().url().optional(),
     cta: z.string().optional(),
     ctaMessage: z.string().optional(),
     featured: z.boolean().default(false),

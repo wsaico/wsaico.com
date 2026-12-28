@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Art from '@/components/Art.astro';
+import Icon from '@/components/Icon.astro';
 import Faq from '@/components/Faq.astro';
 import { wa } from '@/config/site';
 import { breadcrumb, faqSchema, projectSchema } from '@/lib/schema';
@@ -27,7 +28,7 @@ const ask = d.ctaMessage ?? `Hola Wilber, vi ${d.title} en tu página web y nece
   cabeceraOscura={d.art === 'ssoma'}
   schemas={[
     breadcrumb([['Proyectos', '/proyectos'], [d.title, path]]),
-    projectSchema({ name: d.title, description: d.seoDescription, path, og, url: d.url, web: d.website }),
+    projectSchema({ name: d.title, description: d.seoDescription, path, og, url: d.url, play: d.play, web: d.website }),
     ...(d.faqs.length ? [faqSchema(d.faqs)] : []),
   ]}
   cierre={{ titulo: d.cta ? '¿Quieres más información?' : '¿Necesitas algo parecido?', texto: 'Escríbeme por WhatsApp y conversamos.', mensaje: ask }}
@@ -40,6 +41,7 @@ const ask = d.ctaMessage ?? `Hola Wilber, vi ${d.title} en tu página web y nece
         <p class="ld">{d.line}</p>
         <div class="row">
           {d.cta && <a class="btn" href={wa(ask)}>{d.cta}</a>}
+          {d.play && <a class="lnk play" href={d.play}><Icon n="play" trazo={2} />Instalar desde Google Play</a>}
           {d.url && <a class={d.cta ? 'lnk' : 'btn'} href={d.url}>{d.urlLabel}</a>}
         </div>
       </div>

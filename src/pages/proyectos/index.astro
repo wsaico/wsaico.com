@@ -16,5 +16,6 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
   <PageHead title="Mis proyectos" lead="Sistemas, aplicaciones y páginas web que he desarrollado, propios y para clientes." />
   <section class="more" style="padding-top:12px" aria-label="Lista de proyectos">
     <ul class="tiles">{projects.map((p) => <Tile project={p} nivel="h2" />)}</ul>
+    <p class="otros">También he desarrollado aplicaciones y herramientas más pequeñas para otros rubros. Si necesitas algo parecido, escríbeme.</p>
   </section>
 </BaseLayout>

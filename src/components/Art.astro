@@ -9,7 +9,7 @@ interface Props {
 const { project, first = false } = Astro.props;
 const { art, shot, title } = project.data;
 const load = first ? 'eager' : 'lazy';
-const items = ['Llantas y frenos', 'Extintor vigente', 'Firma del inspector'];
+const items = ['Inspección de equipos', 'Safety Walk', 'Charla de 5 minutos'];
 ---
 
 {art === 'gestor' && (
@@ -45,8 +45,8 @@ const items = ['Llantas y frenos', 'Extintor vigente', 'Firma del inspector'];
 {art === 'checklist' && (
   <div class="pic">
     <div class="fono fl">
-      <svg class="foto" viewBox="0 0 260 120" aria-hidden="true"><rect width="260" height="120" fill="#f3d27a"></rect><circle cx="206" cy="34" r="16" fill="#fff6dc"></circle><path d="M0 96h260v24H0z" fill="#d9ad48"></path><path d="M46 42a9 9 0 0 1 9-9h78a9 9 0 0 1 9 9v46H46z" fill="#17151f"></path><path d="M147 52h26a10 10 0 0 1 8 4l16 20v12h-50z" fill="#6a4be0"></path><path d="M155 60h16l12 15h-28z" fill="#e6dafe"></path><circle cx="74" cy="91" r="12" fill="#fff" stroke="#17151f" stroke-width="7"></circle><circle cx="170" cy="91" r="12" fill="#fff" stroke="#17151f" stroke-width="7"></circle></svg>
-      <ul class="chk" aria-label={`Ejemplo de lista de ${title}`}>
+      <svg class="foto" viewBox="0 0 260 120" aria-hidden="true"><rect width="260" height="120" fill="#f3d27a"></rect><circle cx="222" cy="28" r="14" fill="#fff6dc"></circle><path d="M20 40l58-12c7-1 13 1 16 5l-9 3-60 11c-6 1-9-5-5-7zM52 35l-14 15h9l22-18zM22 38l-5-13h7l10 11z" fill="#fff" opacity=".85"></path><path d="M0 98h260v22H0z" fill="#d9ad48"></path><path d="M22 80h92v8H22zM114 82h20v4h-20z" fill="#17151f"></path><rect x="28" y="58" width="24" height="22" rx="4" fill="#6a4be0"></rect><path d="M35 58v-5h10v5" fill="none" stroke="#6a4be0" stroke-width="3"></path><rect x="55" y="64" width="20" height="16" rx="4" fill="#e2705a"></rect><rect x="78" y="54" width="28" height="26" rx="4" fill="#2f6f5b"></rect><path d="M86 54v-5h12v5" fill="none" stroke="#2f6f5b" stroke-width="3"></path><path d="M134 88V72a6 6 0 0 1 6-6h22V46a5 5 0 0 1 5-5h26a6 6 0 0 1 5 3l11 22h18a8 8 0 0 1 8 8v14z" fill="#17151f"></path><path d="M170 49h20l9 18h-29z" fill="#e6dafe"></path><path d="M225 72h10v6h-10z" fill="#ffe08a"></path><circle cx="42" cy="94" r="8" fill="#fff" stroke="#17151f" stroke-width="6"></circle><circle cx="96" cy="94" r="8" fill="#fff" stroke="#17151f" stroke-width="6"></circle><circle cx="158" cy="91" r="12" fill="#fff" stroke="#17151f" stroke-width="6"></circle><circle cx="214" cy="91" r="12" fill="#fff" stroke="#17151f" stroke-width="6"></circle></svg>
+      <ul class="chk" aria-label={`Módulos de ${title}`}>
         {items.map((i) => <li><i><Icon n="check" trazo={3.2} /></i>{i}</li>)}
       </ul>
       <svg class="trazo" viewBox="0 0 200 70" fill="none" stroke="#5a43c4" stroke-width="3.5" stroke-linecap="round" aria-hidden="true"><path d="M10 48C28 8 38 10 34 40S48 58 60 30s18-14 12 12 14 14 24-6 14 0 10 14 22 8 34-10 18 2 12 10 24-2 44-10"></path></svg>

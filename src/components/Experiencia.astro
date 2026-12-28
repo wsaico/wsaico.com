@@ -1,0 +1,32 @@
+---
+import Icon from './Icon.astro';
+import { wa } from '@/config/site';
+const sellos = ['ISO 9001', 'ISO 37001', 'ISO 45001', 'SGS', 'Ministerio de Trabajo', 'SUNAFIL'];
+---
+
+<section class="exp">
+  <div class="cab-e">
+    <h2><b>13</b> años trabajando en operaciones</h2>
+    <p>Desarrollo sistemas, pero también conozco el trabajo de cerca. Por eso sé qué necesita una empresa y qué le piden en una auditoría.</p>
+  </div>
+  <ul>
+    <li>
+      <i class="ico"><Icon n="auditoria" /></i>
+      <h3>He pasado auditorías</h3>
+      <p>En mi trabajo he pasado auditorías y certificaciones de distintos rubros.</p>
+      <div class="sellos">{sellos.map((s) => <span>{s}</span>)}</div>
+    </li>
+    <li>
+      <i class="ico"><Icon n="lista" /></i>
+      <h3>Con mis aplicaciones</h3>
+      <p>En esas auditorías he presentado documentos digitales generados por los sistemas que desarrollo.</p>
+    </li>
+    <li>
+      <i class="ico"><Icon n="proceso" /></i>
+      <h3>Ya tengo una base</h3>
+      <p>Si quieres automatizar un proceso, no empezamos de cero. Solo completamos lo que sea particular de tu empresa.</p>
+      <a class="btn" href={wa('Hola Wilber, quiero automatizar un proceso de mi empresa.')}>Cuéntame de tu empresa</a>
+    </li>
+  </ul>
+  <a class="lnk" href="/sobre-mi#experiencia">Más sobre mi experiencia<Icon n="flecha" trazo={2.2} /></a>
+</section>

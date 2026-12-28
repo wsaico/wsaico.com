@@ -19,12 +19,12 @@ export function personSchema() {
     image: absolute('/brand/wilber-saico-suni.jpg'),
     jobTitle: SITE_CONFIG.author.role,
     description:
-      'Desarrollador de sistemas web y aplicaciones en Junín, Perú. Creador de Gestor360, Kumalio, SSOMA Digital 360 y todoritmos.com.',
+      'Desarrollador de sistemas web y aplicaciones en Junín, Perú, con 13 años de experiencia en operaciones. Creador de Gestor360, Kumalio, SSOMA Digital 360 y todoritmos.com.',
     email: `mailto:${SITE_CONFIG.contact.email}`,
     telephone: SITE_CONFIG.contact.phone,
     address: { '@type': 'PostalAddress', addressRegion: 'Junín', addressCountry: 'PE' },
     knowsLanguage: 'es',
-    knowsAbout: ['Sistemas a medida', 'Sistemas para cumplimiento normativo', 'Aplicaciones móviles', 'Control de asistencia', 'Seguridad y salud en el trabajo', 'SEO'],
+    knowsAbout: ['Sistemas a medida', 'Sistemas para cumplimiento normativo', 'Aplicaciones móviles', 'Control de asistencia', 'Operaciones', 'Auditorías de sistemas de gestión', 'Seguridad y salud en el trabajo', 'SEO'],
     sameAs: [SITE_CONFIG.social.linkedin],
   };
 }
@@ -111,7 +111,7 @@ export const serviceSchema = (p: { name: string; description: string; path: stri
   areaServed: { '@type': 'Country', name: 'Perú' },
 });
 
-export const projectSchema = (p: { name: string; description: string; path: string; og: string; url?: string; web: boolean }) => ({
+export const projectSchema = (p: { name: string; description: string; path: string; og: string; url?: string; play?: string; web: boolean }) => ({
   '@context': 'https://schema.org',
   '@type': p.web ? 'WebSite' : 'SoftwareApplication',
   name: p.name,
@@ -120,6 +120,7 @@ export const projectSchema = (p: { name: string; description: string; path: stri
   image: absolute(`/og/${p.og}.jpg`),
   creator: { '@id': ID.person },
   ...(p.web ? {} : { applicationCategory: 'BusinessApplication', operatingSystem: 'Web, Android' }),
+  ...(p.play ? { installUrl: p.play } : {}),
 });
 
 export const listSchema = (items: [name: string, path: string][]) => ({
