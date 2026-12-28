@@ -55,4 +55,11 @@ const actual = (href: string) => (path === href || path.startsWith(`${href}/`) ?
   };
   window.addEventListener('scroll', mira, { passive: true });
   mira();
+
+  // las luces y los dibujos descansan cuando no se ven
+  const vista = new IntersectionObserver(
+    (es) => es.forEach((e) => e.target.classList.toggle('quieta', !e.isIntersecting)),
+    { rootMargin: '150px' },
+  );
+  document.querySelectorAll('.aur, .dib, .cin').forEach((e) => vista.observe(e));
 </script>

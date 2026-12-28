@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import Icon from './Icon.astro';
 interface Props {
   project: CollectionEntry<'projects'>;
   /** La imagen es lo primero que se ve de la página. */
@@ -33,20 +34,34 @@ const items = ['Llantas y frenos', 'Extintor vigente', 'Firma del inspector'];
   </div>
 )}
 {art === 'web' && shot && (
-  <div class="pic"><div class="web fl"><img src={shot.src} width={shot.width} height={shot.height} alt={shot.alt} loading={load} /></div></div>
+  <div class="pic">
+    <div class="web fl"><img src={shot.src} width={shot.width} height={shot.height} alt={shot.alt} loading={load} /></div>
+    <img class="web-m" src="/img/p-emp.webp" width="420" height="600" alt="" loading={load} />
+  </div>
 )}
 {art === 'captura' && shot && (
-  <img class="shot" src={shot.src} width={shot.width} height={shot.height} alt={shot.alt} loading={load} />
+  <div class="shot"><img src={shot.src} width={shot.width} height={shot.height} alt={shot.alt} loading={load} /></div>
 )}
 {art === 'checklist' && (
-  <ul class="chk t-art" aria-label={`Ejemplo de lista de ${title}`}>
-    {items.map((i) => <li><svg viewBox="0 0 24 24" fill="none" stroke="#1f7a4d" stroke-width="3" aria-hidden="true"><path d="M4 13l5 5L20 6"></path></svg>{i}</li>)}
-  </ul>
+  <div class="pic">
+    <div class="fono fl">
+      <svg class="foto" viewBox="0 0 260 120" aria-hidden="true"><rect width="260" height="120" fill="#f3d27a"></rect><circle cx="206" cy="34" r="16" fill="#fff6dc"></circle><path d="M0 96h260v24H0z" fill="#d9ad48"></path><path d="M46 42a9 9 0 0 1 9-9h78a9 9 0 0 1 9 9v46H46z" fill="#17151f"></path><path d="M147 52h26a10 10 0 0 1 8 4l16 20v12h-50z" fill="#6a4be0"></path><path d="M155 60h16l12 15h-28z" fill="#e6dafe"></path><circle cx="74" cy="91" r="12" fill="#fff" stroke="#17151f" stroke-width="7"></circle><circle cx="170" cy="91" r="12" fill="#fff" stroke="#17151f" stroke-width="7"></circle></svg>
+      <ul class="chk" aria-label={`Ejemplo de lista de ${title}`}>
+        {items.map((i) => <li><i><Icon n="check" trazo={3.2} /></i>{i}</li>)}
+      </ul>
+      <svg class="trazo" viewBox="0 0 200 70" fill="none" stroke="#5a43c4" stroke-width="3.5" stroke-linecap="round" aria-hidden="true"><path d="M10 48C28 8 38 10 34 40S48 58 60 30s18-14 12 12 14 14 24-6 14 0 10 14 22 8 34-10 18 2 12 10 24-2 44-10"></path></svg>
+    </div>
+  </div>
 )}
 {art === 'presupuesto' && (
-  <div class="bud t-art" role="img" aria-label="Ejemplo de presupuesto del mes: necesidades, gustos y ahorro">
-    <div>Necesidades<i style="--w:100%"></i></div>
-    <div>Gustos<i style="--w:60%;background:#5d7fb8"></i></div>
-    <div>Ahorro<i style="--w:40%;background:#fff"></i></div>
+  <div class="pic">
+    <div class="bud fl" role="img" aria-label="Ejemplo de presupuesto del mes: necesidades, gustos y ahorro">
+      <svg viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke-width="17" stroke-linecap="round" transform="rotate(-90 60 60)">
+        <circle cx="60" cy="60" r="48" stroke="#17151f" stroke-dasharray="127.8 400" stroke-dashoffset="-11.5"></circle>
+        <circle cx="60" cy="60" r="48" stroke="#5b8be0" stroke-dasharray="67.5 400" stroke-dashoffset="-162.3"></circle>
+        <circle cx="60" cy="60" r="48" stroke="#b9a6ff" stroke-dasharray="37.3 400" stroke-dashoffset="-252.8"></circle>
+      </g></svg>
+      <ul><li style="--c:#17151f">Necesidades<b>50 %</b></li><li style="--c:#5b8be0">Gustos<b>30 %</b></li><li style="--c:#b9a6ff">Ahorro<b>20 %</b></li></ul>
+    </div>
   </div>
 )}

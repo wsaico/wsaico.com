@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHead from '@/components/PageHead.astro';
+import Icon from '@/components/Icon.astro';
 import { SITE_CONFIG } from '@/config/site';
 import { breadcrumb } from '@/lib/schema';
 const c = SITE_CONFIG.contact;
@@ -15,9 +16,9 @@ const c = SITE_CONFIG.contact;
 >
   <PageHead title="Contacto" lead="Puedes escribirme por WhatsApp, por correo o llenar el formulario." />
   <section class="vias" aria-label="Formas de contacto">
-    <a href={c.whatsappUrl} style="--bg:#cdebdc"><span>WhatsApp</span><b>{c.phoneDisplay}</b></a>
-    <a href={`mailto:${c.email}`} style="--bg:#ddd3fb"><span>Correo</span><b>{c.email}</b></a>
-    <a href="/cotizar" style="--bg:#f8e9bd"><span>Formulario</span><b>Pedir cotización</b></a>
+    <a href={c.whatsappUrl} style="--bg:#cdebdc"><i class="ico"><Icon n="chat" /></i><span>WhatsApp</span><b>{c.phoneDisplay}</b></a>
+    <a href={`mailto:${c.email}`} style="--bg:#ddd3fb"><i class="ico"><Icon n="correo" /></i><span>Correo</span><b>{c.email}</b></a>
+    <a href="/cotizar" style="--bg:#f8e9bd"><i class="ico"><Icon n="lista" /></i><span>Formulario</span><b>Pedir cotización</b></a>
   </section>
   <div style="height:90px"></div>
 </BaseLayout>

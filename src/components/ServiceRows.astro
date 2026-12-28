@@ -1,8 +1,30 @@
 ---
 import { getCollection } from 'astro:content';
+import Icon from './Icon.astro';
 const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+// ícono y color de cada servicio
+const VISTA: Record<string, [icono: string, fondo: string, tinta: string]> = {
+  'sistemas-web-a-medida': ['sistema', '#ddd3fb', '#4a2fc0'],
+  'sistemas-ssoma-e-inspecciones-campo': ['seguridad', '#f8e6b4', '#7a5200'],
+  'aplicaciones-moviles': ['app', '#cdebdc', '#0f5c3e'],
+  'automatizacion-de-procesos': ['proceso', '#d6e4f8', '#1f4f94'],
+  'sitios-web-y-tiendas': ['web', '#fbdce8', '#97285a'],
+  'seo-sem-y-rendimiento-web': ['google', '#d3e9e4', '#115e55'],
+  'soporte-y-mantenimiento': ['soporte', '#e3eed6', '#41631f'],
+};
 ---
 
-<ul>
-  {services.map((s) => <li><a href={`/servicios/${s.id}`}><h3>{s.data.title}</h3><p>{s.data.line}</p></a></li>)}
+<ul class="serv">
+  {services.map((s) => {
+    const [n, bg, fg] = VISTA[s.id] ?? ['sistema', '#ddd3fb', '#4a2fc0'];
+    return (
+      <li style={`--bg:${bg};--fg:${fg}`}>
+        <a href={`/servicios/${s.id}`}>
+          <span class="ico"><Icon n={n} /></span>
+          <div class="tx"><h3>{s.data.title}</h3><p>{s.data.line}</p></div>
+          <span class="ir"><Icon n="flecha" trazo={2.2} /></span>
+        </a>
+      </li>
+    );
+  })}
 </ul>

@@ -28,6 +28,17 @@
           n *= c * 0.985;
         }
       }
+      const lema = document.querySelector('.lema');
+      const foto = document.querySelector('.hero .me');
+      if (lema && foto) {
+        lema.hidden = false;
+        const l = lema.getBoundingClientRect();
+        const m = document.querySelector('.scene').getBoundingClientRect();
+        // la foto ocupa el centro: si el texto llega a su altura y a su ancho, se quita
+        const cima = m.bottom - foto.offsetTop - foto.offsetHeight >= 0 ? m.top + foto.offsetTop : m.top;
+        const toca = l.bottom > cima + foto.offsetHeight * 0.02 && l.right > m.width / 2 - foto.offsetWidth * 0.2;
+        lema.hidden = toca;
+      }
       top.classList.remove('justo', 'minimo');
       const seSale = () => top.lastElementChild.getBoundingClientRect().right > document.documentElement.clientWidth - 8;
       if (seSale()) top.classList.add('justo');

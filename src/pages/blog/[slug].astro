@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHead from '@/components/PageHead.astro';
+import Tapa from '@/components/Tapa.astro';
 import { articleSchema, breadcrumb } from '@/lib/schema';
 
 export async function getStaticPaths() {
@@ -39,6 +40,6 @@ const fecha = new Intl.DateTimeFormat('es-PE', { day: 'numeric', month: 'long', 
     <a class="sig-p" style="--bg:var(--s)" href={`/servicios/${service.id}`}>Servicio relacionado<b style="font-size:clamp(36px,9vw,84px)">{service.data.title}</b></a>
   )}
   <section class="sec" aria-labelledby="mas"><h2 id="mas">Más artículos</h2>
-    <ul class="arts" style="margin-top:20px">{others.map((p) => <li><a href={`/blog/${p.id}`}><h3>{p.data.title}</h3><p>{p.data.description}</p></a></li>)}</ul>
+    <ul class="arts dos-a" style="margin-top:28px">{others.map((p) => <li><a href={`/blog/${p.id}`}><Tapa slug={p.id} /><h3>{p.data.title}</h3><p>{p.data.description}</p></a></li>)}</ul>
   </section>
 </BaseLayout>

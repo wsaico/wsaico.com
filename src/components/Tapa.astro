@@ -1,0 +1,26 @@
+---
+/** Portada de un artículo, armada con las piezas del logotipo. */
+import { LETTERS } from '@/config/brand';
+interface Props {
+  slug: string;
+}
+const T: Record<string, [bg: string, pieza: string, punto: string, letra: number, x: number, y: number, k: number]> = {
+  'digitalizar-gestion-ssoma-ley-29783-peru': ['#f8e6b4', '#e9c66a', '#17151f', 5, 118, 26, 1.7],
+  'dejar-hojas-calculo-sistema-web-medida': ['#cdebdc', '#7fcfa6', '#0b2d20', 1, 96, 24, 1.75],
+  'cuanto-cuesta-sistema-web-app-peru': ['#ddd3fb', '#a98ff5', '#4a2fc0', 0, 62, 34, 1.75],
+  'wordpress-vs-sistema-web-a-medida': ['#17151f', '#b9a6ff', '#f6f4fa', 4, 110, 26, 1.75],
+  'seo-tecnico-core-web-vitals-sem': ['#d6e4f8', '#86b1ea', '#17396b', 2, 104, 26, 1.75],
+};
+const [bg, pieza, punto, n, x, y, k] = T[Astro.props.slug] ?? T['cuanto-cuesta-sistema-web-app-peru'];
+const l = LETTERS[n];
+---
+
+<span class="tapa" aria-hidden="true" style={`background:${bg}`}>
+  <svg viewBox="0 0 320 230" preserveAspectRatio="xMidYMid slice" focusable="false">
+    <g transform={`translate(${x} ${y}) scale(${k})`}>
+      <path fill={pieza} fill-rule="evenodd" d={l.d}></path>
+      {l.dot && <circle cx={l.dot.cx} cy={l.dot.cy} r={l.dot.r} fill={punto}></circle>}
+    </g>
+    {!l.dot && <circle class="bola" cx="62" cy="62" r="27" fill={punto}></circle>}
+  </svg>
+</span>

@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import Icon from '@/components/Icon.astro';
 import Art from '@/components/Art.astro';
 import Tile from '@/components/Tile.astro';
 import AMedida from '@/components/AMedida.astro';
@@ -12,6 +13,8 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
 const big = projects.filter((p) => p.data.featured);
 const rest = projects.filter((p) => !p.data.featured);
 const frase = 'Hola, soy Wilber Saico. Desarrollo sistemas a medida, aplicaciones y páginas web para empresas de cualquier industria.';
+// miniaturas que acompañan a la frase, después de cada palabra
+const mini: Record<string, string> = { 'medida,': 'p-rol', aplicaciones: 'p-kum', web: 'p-emp' };
 const giran = ['p-rol', 'p-emp', 'p-vac', 'p-kum', 'p-racha', 'p-todo', null, 'p-t4t'];
 ---
 
@@ -24,8 +27,12 @@ const giran = ['p-rol', 'p-emp', 'p-vac', 'p-kum', 'p-racha', 'p-todo', null, 'p
   schemas={[listSchema(projects.map((p) => [p.data.title, `/proyectos/${p.id}`]))]}
 >
   <div class="hero">
+    <div class="aur" aria-hidden="true"><i></i><i></i><i></i></div>
     <h1 class="name"><span class="ln"><span>Wilber</span></span> <span class="ln"><span>Saico</span></span><span class="sr"> Suni, desarrollador de sistemas web y aplicaciones en Perú</span></h1>
+    <p class="lema">Sistemas a medida, aplicaciones y páginas web</p>
     <div class="scene" id="scene">
+      <div class="sol" aria-hidden="true"></div>
+      <div class="piso" aria-hidden="true"></div>
       <div class="world">
         <div class="tilt" aria-hidden="true"><div class="ring" id="ring">
           {giran.map((n, i) => (
@@ -44,16 +51,17 @@ const giran = ['p-rol', 'p-emp', 'p-vac', 'p-kum', 'p-racha', 'p-todo', null, 'p
   </div>
 
   <section class="say" aria-label="Qué hago">
-    <p>{frase.split(' ').map((w, i) => <Fragment><span style={`--n:${i}`}>{w}</span>{' '}</Fragment>)}</p>
+    <p>{frase.split(' ').map((w, i) => <Fragment><span style={`--n:${i}`}>{w}</span>{' '}{mini[w] && <Fragment><img class="mi" style={`--n:${i}`} src={`/img/${mini[w]}.webp`} width="420" height="600" alt="" loading="lazy" />{' '}</Fragment>}</Fragment>)}</p>
     <div class="row"><a class="lnk" href="/sobre-mi">Más sobre mí</a></div>
   </section>
 
-  <div class="h" id="sistemas"><h2>Mis proyectos</h2><p>Estos son algunos de los sistemas y páginas web que he desarrollado.</p></div>
+  <div class="h" id="sistemas"><h2>Mis proyectos<sup aria-hidden="true">{projects.length}</sup></h2><p>Estos son algunos de los sistemas y páginas web que he desarrollado.</p></div>
   <div class="stack">
     {big.map((p, i) => (
       <article class="sys" style={`--i:${i}`}>
         <div class="card" style={`--bg:${p.data.bg};--fg:${p.data.fg};--bf:${p.data.art === 'ssoma' ? '#1d1a2b' : '#fff'};--dot:${p.data.dot}`}>
           <div class="txt">
+            <span class="num" aria-hidden="true">{i + 1}<i>/{big.length}</i></span>
             <span class="st"><i></i>{p.data.status}</span>
             <h3><a href={`/proyectos/${p.id}`}>{p.data.title}</a></h3>
             <p>{p.data.line}</p>
@@ -61,7 +69,7 @@ const giran = ['p-rol', 'p-emp', 'p-vac', 'p-kum', 'p-racha', 'p-todo', null, 'p
               {p.data.cta && p.data.ctaMessage
                 ? <a class="btn" href={wa(p.data.ctaMessage)}>{p.data.cta}</a>
                 : p.data.url && <a class="btn" href={p.data.url}>{p.data.urlLabel}</a>}
-              <a class="lnk" href={`/proyectos/${p.id}`} aria-label={`Ver más de ${p.data.title}`}>Ver más</a>
+              <a class="lnk" href={`/proyectos/${p.id}`} aria-label={`Ver más de ${p.data.title}`}>Ver más<Icon n="flecha" trazo={2.2} /></a>
             </div>
           </div>
           <Art project={p} />

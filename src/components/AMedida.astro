@@ -1,6 +1,8 @@
 ---
+import Icon from './Icon.astro';
 const rubros = ['Construcción', 'Transporte', 'Minería', 'Comercio', 'Agroindustria', 'Salud', 'Turismo', 'Restaurantes', 'Gimnasios', 'Manufactura', 'Almacenes', 'Servicios'];
 const filas = [rubros.slice(0, 6), rubros.slice(6)];
+const fichas = ['obra', 'camion', 'tienda', 'salud', 'campo', 'viaje', 'taza', 'pesa', 'caja'];
 ---
 
 <section class="med">
@@ -13,15 +15,24 @@ const filas = [rubros.slice(0, 6), rubros.slice(6)];
   </div>
   <ul class="tri">
     <li>
+      <div class="dib fichas" aria-hidden="true">{fichas.map((n, i) => <i style={`--q:${i}`}><Icon n={n} /></i>)}</div>
       <h3>Para cualquier industria</h3>
       <p>Puede ser una constructora, un almacén, una clínica o una tienda. El sistema se desarrolla según los procesos y las áreas de tu empresa.</p>
     </li>
     <li>
+      <div class="dib panel" aria-hidden="true">
+        <div class="mini-ui"><b></b><s></s><s></s><s></s><u></u></div>
+        <div class="paleta"><i></i><i></i><i></i><i></i></div>
+      </div>
       <h3>Personalizado</h3>
       <p>Tiene las funciones, los formatos y los reportes que necesitas. También puede llevar el logo y los colores de tu empresa.</p>
       <a class="lnk" href="/servicios/sistemas-web-a-medida">Ver sistemas a medida</a>
     </li>
     <li>
+      <div class="dib norma" aria-hidden="true">
+        <div class="hoja">{[0, 1, 2].map((i) => <span style={`--q:${i}`}><i><Icon n="check" trazo={3.2} /></i><s></s></span>)}</div>
+        <div class="sello"><Icon n="check" trazo={2.8} /></div>
+      </div>
       <h3>De acuerdo con la normativa vigente</h3>
       <p>Si tu empresa debe cumplir una ley o un reglamento, el sistema incluye los registros y controles que pide esa norma. Por ejemplo, la Ley 29783 de seguridad y salud en el trabajo.</p>
       <a class="lnk" href="/servicios/sistemas-ssoma-e-inspecciones-campo">Ver sistemas de seguridad en el trabajo</a>

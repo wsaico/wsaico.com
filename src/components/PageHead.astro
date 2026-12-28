@@ -11,6 +11,7 @@ const { title, medio = false, lead, volver } = Astro.props;
 ---
 
 <div class="ph">
+  <div class="aur" aria-hidden="true"><i></i><i></i><i></i></div>
   <Mark />
   <div>
     {volver && <a class="volver" href={volver.href}><span aria-hidden="true">←</span>{volver.label}</a>}

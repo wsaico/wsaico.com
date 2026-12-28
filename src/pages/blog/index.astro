@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHead from '@/components/PageHead.astro';
+import Tapa from '@/components/Tapa.astro';
 import { breadcrumb, listSchema } from '@/lib/schema';
 const posts = (await getCollection('blog')).sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
 const fecha = (d: Date) => new Intl.DateTimeFormat('es-PE', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(d);
@@ -14,9 +15,9 @@ const fecha = (d: Date) => new Intl.DateTimeFormat('es-PE', { day: 'numeric', mo
   schemas={[breadcrumb([['Blog', '/blog']]), listSchema(posts.map((p) => [p.data.title, `/blog/${p.id}`]))]}
 >
   <PageHead title="Blog" lead="Artículos sobre sistemas, páginas web, Excel y seguridad en el trabajo." />
-  <section class="sec" style="padding-top:40px" aria-label="Artículos">
+  <section class="sec" style="padding-top:28px" aria-label="Artículos">
     <ul class="arts">
-      {posts.map((p) => <li><a href={`/blog/${p.id}`}><small><time datetime={p.data.pubDate.toISOString().slice(0, 10)}>{fecha(p.data.pubDate)}</time></small><h2>{p.data.title}</h2><p>{p.data.description}</p></a></li>)}
+      {posts.map((p) => <li><a href={`/blog/${p.id}`}><Tapa slug={p.id} /><small><time datetime={p.data.pubDate.toISOString().slice(0, 10)}>{fecha(p.data.pubDate)}</time></small><h2>{p.data.title}</h2><p>{p.data.description}</p></a></li>)}
     </ul>
   </section>
 </BaseLayout>
