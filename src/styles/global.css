@@ -240,13 +240,13 @@ button { background: none; border: 0; cursor: pointer; }
 .trazo { width: 62%; margin: 8px auto 0; }
 .trazo path { stroke-dasharray: 520; animation: pen 5s 1s ease-in-out infinite both; }
 .fono::after { content: ''; display: block; height: 42px; border-radius: 99px; background: var(--d); margin-top: 10px; }
-.bud { left: 24px; right: 24px; top: 6%; background: #ffffffc2; border-radius: 28px; padding: 22px; display: grid; grid-template-columns: minmax(96px, 38%) 1fr; gap: 20px; align-items: center; box-shadow: 0 24px 50px -20px #17396b66; font-weight: 500; }
+.bud { left: 24px; right: 24px; top: 6%; background: #ffffffc2; border-radius: 28px; padding: 22px; display: grid; grid-template-columns: minmax(72px, 30%) 1fr; gap: 14px; align-items: center; box-shadow: 0 24px 50px -20px #17396b66; font-weight: 500; }
 .bud svg { width: 100%; height: auto; animation: gira 1.4s var(--e) both; }
 @keyframes gira { from { transform: rotate(-120deg) scale(0.8); } }
-.bud li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 8px; padding: 9px 0; border-top: 1px solid #17151f1f; }
+.bud li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 6px; padding: 9px 0; border-top: 1px solid #17151f1f; font-size: 15px; }
 .bud li:first-child { border-top: 0; }
-.bud li b { white-space: nowrap; font-weight: 600; font-size: 21px; letter-spacing: -0.02em; }
-.bud li b::before { content: ''; display: inline-block; width: 11px; height: 11px; border-radius: 4px; background: var(--c); margin-right: 8px; }
+.bud li b { white-space: nowrap; font-weight: 600; font-size: 18px; letter-spacing: -0.02em; }
+.bud li b::before { content: ''; display: inline-block; width: 11px; height: 11px; border-radius: 4px; background: var(--c); margin-right: 6px; }
 
 /* sistemas a medida: panel oscuro */
 .med { position: relative; margin: 90px 10px 0; padding: 74px 0 10px; border-radius: 36px; overflow: clip; color: var(--p); background: radial-gradient(90% 40% at 100% 0, #6a4be08c, transparent), radial-gradient(80% 36% at 0 62%, #2c6a9a66, transparent), var(--k); }
@@ -557,7 +557,7 @@ button { background: none; border: 0; cursor: pointer; }
   .ph.sis .chk { font-size: 18px; gap: 10px; padding-top: 14px; }
   .ph.sis .chk li { padding: 13px 14px; }
   .ph.sis .trazo { margin-top: 18px; }
-  .ph.sis .bud { left: 0; right: var(--g); top: 24%; padding: 44px; }
+  .ph.sis .bud { grid-template-columns: 38% 1fr; gap: 36px; left: 0; right: var(--g); top: 24%; padding: 44px; }
   .ph.sis .shot { align-self: center; margin-right: var(--g); }
   .ph.sis .shot { align-self: end; width: calc(100% - var(--g)); }
   .sec { padding-top: 140px; }
