@@ -1,19 +1,19 @@
 ---
 import Icon from './Icon.astro';
 import { wa } from '@/config/site';
-const sellos = ['ISO 9001', 'ISO 37001', 'ISO 45001', 'SGS', 'Ministerio de Trabajo', 'SUNAFIL'];
+const sellos = ['ISO 9001', 'ISO 37001', 'ISO 45001', 'Seguridad y salud en el trabajo', 'Ministerio de Trabajo', 'SUNAFIL'];
 ---
 
 <section class="exp">
   <div class="cab-e">
     <h2><b>13</b> años trabajando en operaciones</h2>
-    <p>Desarrollo sistemas, pero también conozco el trabajo de cerca. Por eso sé qué necesita una empresa y qué le piden en una auditoría.</p>
+    <p>Desarrollo sistemas, pero también conozco el trabajo de cerca. He pasado auditorías, inspecciones y certificaciones, y conozco qué es lo que piden.</p>
   </div>
   <ul>
     <li>
       <i class="ico"><Icon n="auditoria" /></i>
-      <h3>He pasado auditorías</h3>
-      <p>En mi trabajo he pasado auditorías y certificaciones de distintos rubros.</p>
+      <h3>Sé qué piden en una auditoría</h3>
+      <p>Tengo experiencia en auditorías, inspecciones y certificaciones de:</p>
       <div class="sellos">{sellos.map((s) => <span>{s}</span>)}</div>
     </li>
     <li>
