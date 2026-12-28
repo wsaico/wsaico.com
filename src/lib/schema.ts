@@ -47,11 +47,7 @@ export function siteGraph() {
         telephone: SITE_CONFIG.contact.phone,
         founder: { '@id': ID.person },
         address: { '@type': 'PostalAddress', addressCountry: 'PE' },
-        areaServed: [
-          { '@type': 'Country', name: 'Perú' },
-          { '@type': 'City', name: 'Huancayo' },
-          { '@type': 'City', name: 'Jauja' },
-        ],
+        areaServed: { '@type': 'Country', name: 'Perú' },
       },
       {
         '@type': 'WebSite',
